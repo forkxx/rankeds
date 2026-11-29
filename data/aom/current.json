@@ -1,7 +1,7 @@
 {
   "game": "aom",
   "ok": true,
-  "fetchedAt": "2026-11-28T20:06:27.880Z",
+  "fetchedAt": "2026-11-29T07:30:01.931Z",
   "player": {
     "name": "Oni.Forkxx",
     "id": "1073742995",
@@ -9,6 +9,18 @@
     "avatar": "https://avatars.steamstatic.com/97c333d7bf9ea439976c9771e89637fefa268bba_medium.jpg"
   },
   "modes": [
+    {
+      "id": "1v1",
+      "label": "1v1 Supremacy",
+      "rating": 1399,
+      "peak": 1412,
+      "rank": 907,
+      "tier": null,
+      "wins": 179,
+      "losses": 171,
+      "draws": null,
+      "lastGameAt": "2026-09-11T03:50:05.000Z"
+    },
     {
       "id": "team",
       "label": "Team Supremacy",
@@ -20,29 +32,9 @@
       "losses": 93,
       "draws": null,
       "lastGameAt": "2026-10-02T21:52:01.000Z"
-    },
-    {
-      "id": "1v1",
-      "label": "1v1 Supremacy",
-      "rating": 1399,
-      "peak": 1412,
-      "rank": 906,
-      "tier": null,
-      "wins": 179,
-      "losses": 171,
-      "draws": null,
-      "lastGameAt": "2026-09-11T03:50:05.000Z"
     }
   ],
   "recent": [
-    {
-      "playedAt": "2026-09-11T03:50:05.000Z",
-      "mode": "1v1",
-      "result": "win",
-      "ratingAfter": 1399,
-      "opponent": "isis · tundra",
-      "detail": null
-    },
     {
       "playedAt": "2026-09-11T03:50:05.000Z",
       "mode": "1v1",
@@ -52,11 +44,11 @@
       "detail": null
     },
     {
-      "playedAt": "2026-09-11T03:29:37.000Z",
+      "playedAt": "2026-09-11T03:50:05.000Z",
       "mode": "1v1",
-      "result": "loss",
-      "ratingAfter": 1402,
-      "opponent": "loki · mount olympus",
+      "result": "win",
+      "ratingAfter": 1399,
+      "opponent": "isis · tundra",
       "detail": null
     },
     {
@@ -68,11 +60,11 @@
       "detail": null
     },
     {
-      "playedAt": "2026-09-11T02:50:32.000Z",
+      "playedAt": "2026-09-11T03:29:37.000Z",
       "mode": "1v1",
-      "result": "win",
-      "ratingAfter": 1435,
-      "opponent": "loki · nile shallows",
+      "result": "loss",
+      "ratingAfter": 1402,
+      "opponent": "loki · mount olympus",
       "detail": null
     },
     {
@@ -84,11 +76,11 @@
       "detail": null
     },
     {
-      "playedAt": "2026-09-11T02:30:03.000Z",
+      "playedAt": "2026-09-11T02:50:32.000Z",
       "mode": "1v1",
       "result": "win",
-      "ratingAfter": 1377,
-      "opponent": "poseidon · mount olympus",
+      "ratingAfter": 1435,
+      "opponent": "loki · nile shallows",
       "detail": null
     },
     {
@@ -100,11 +92,11 @@
       "detail": null
     },
     {
-      "playedAt": "2026-09-11T02:03:07.000Z",
+      "playedAt": "2026-09-11T02:30:03.000Z",
       "mode": "1v1",
-      "result": "loss",
-      "ratingAfter": 1369,
-      "opponent": "amaterasu · oasis",
+      "result": "win",
+      "ratingAfter": 1377,
+      "opponent": "poseidon · mount olympus",
       "detail": null
     },
     {
@@ -113,6 +105,14 @@
       "result": "win",
       "ratingAfter": 1361,
       "opponent": "isis · oasis",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-09-11T02:03:07.000Z",
+      "mode": "1v1",
+      "result": "loss",
+      "ratingAfter": 1369,
+      "opponent": "amaterasu · oasis",
       "detail": null
     }
   ],
