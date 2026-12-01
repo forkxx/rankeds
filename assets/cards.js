@@ -83,6 +83,56 @@ function lsCols(rows, o = {}) {
 }
 const glowDefs = (rows) => rows.map((r, i) => `<radialGradient id="glow${i}"><stop offset="0" stop-color="${r.g.color}" stop-opacity=".6"/><stop offset="1" stop-color="${r.g.color}" stop-opacity="0"/></radialGradient>`).join('');
 
+
+// Cartão "Warcraft III · evolução": uma linha por raça (1v1), no período escolhido, montada com as partidas (rating após cada jogo).
+function wc3PeriodCard(days, label) {
+  const g = GAMES.find((x) => x.id === 'wc3'), d = state.data.wc3, cur = d?.current; if (!g || !cur) return '';
+  const colors = typeof CMP_COLORS !== 'undefined' ? CMP_COLORS : {};
+  const order = ['1v1_human', '1v1_orc', '1v1_nightelf', '1v1_undead', '1v1_random'];
+  const now = Date.now(), cutoff = now - days * DAY;
+  const all = matchesOf('wc3');
+  const series = order.map((id) => cur.modes.find((m) => m.id === id)).filter(Boolean).map((m) => {
+    const id = m.id;
+    const ms = all.filter((x) => x.mode === m.id && x.rating != null).sort((a, b) => a.t.localeCompare(b.t));
+    const inside = ms.filter((x) => Date.parse(x.t) >= cutoff), before = ms.filter((x) => Date.parse(x.t) < cutoff).pop();
+    const start = before ? before.rating : inside.length ? (inside[0].delta != null ? inside[0].rating - inside[0].delta : inside[0].rating) : m.rating;
+    const pts = [[cutoff, start], ...inside.map((x) => [Date.parse(x.t), x.rating]), [now, inside.length ? inside[inside.length - 1].rating : start]];
+    const w = inside.filter((x) => x.result === 'win').length, l = inside.filter((x) => x.result === 'loss').length;
+    return { m, name: m.label.replace(/^1v1\s*/, ''), color: colors[id.split('_').pop()] ?? '#9AA4B2', pts, n: inside.length, w, l, now: pts[pts.length - 1][1], diff: pts[pts.length - 1][1] - start };
+  });
+  const played = series.filter((x) => x.n);
+  const tag = TX(1150, 140, `WARCRAFT III · ${label.toUpperCase()}`, { size: 28, w: 700, fill: g.color, a: 'end' });
+  if (!played.length) return wrap(1200, 630, lsHeader(tag) + TX(600, 380, `Sem partidas de Warcraft III ${label.startsWith('últ') ? 'nas ' + label : 'no período'}`, { size: 40, w: 600, fill: '#E6EAF0', a: 'middle' }));
+  const X0 = 70, X1 = 760, Y0 = 215, Y1 = 520;
+  const vs = series.flatMap((x) => x.pts.map((p) => p[1])), lo0 = Math.min(...vs), hi0 = Math.max(...vs);
+  const step = hi0 - lo0 > 150 ? 50 : hi0 - lo0 > 60 ? 25 : hi0 - lo0 > 24 ? 10 : 5;
+  const lo = Math.floor((lo0 - step * 0.4) / step) * step, hi = Math.ceil((hi0 + step * 0.4) / step) * step;
+  const X = (t) => X0 + ((t - cutoff) / (now - cutoff)) * (X1 - X0), Y = (v) => Y1 - ((v - lo) / (hi - lo)) * (Y1 - Y0);
+  let c = '';
+  for (let v = lo; v <= hi; v += step) c += `<line x1="${X0}" y1="${Y(v).toFixed(1)}" x2="${X1}" y2="${Y(v).toFixed(1)}" stroke="#232A33"/>${TX(X0 - 10, Y(v) + 6, v, { size: 17, a: 'end' })}`;
+  const fmt = (t) => (days <= 1 ? new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', ''));
+  [0, 0.25, 0.5, 0.75, 1].forEach((f, i) => { c += TX(X0 + f * (X1 - X0), Y1 + 34, fmt(cutoff + f * (now - cutoff)), { size: 17, a: i === 0 ? 'start' : i === 4 ? 'end' : 'middle' }); });
+  // Quem não jogou fica por baixo, apagado; quem jogou por cima.
+  [...series].sort((a, b) => a.n - b.n).forEach((x) => {
+    const xy = x.pts.map((p) => [X(p[0]), Y(p[1])]);
+    let dd = `M${xy[0][0].toFixed(1)},${xy[0][1].toFixed(1)}`; for (let i = 1; i < xy.length; i++) dd += ` H${xy[i][0].toFixed(1)} V${xy[i][1].toFixed(1)}`;
+    c += `<path d="${dd}" fill="none" stroke="${x.color}" stroke-width="${x.n ? 5 : 3}" stroke-opacity="${x.n ? 1 : 0.35}" stroke-linecap="round" stroke-linejoin="round"${x.n ? '' : ' stroke-dasharray="4 8"'}/><circle cx="${xy[xy.length - 1][0].toFixed(1)}" cy="${xy[xy.length - 1][1].toFixed(1)}" r="${x.n ? 8 : 5}" fill="${x.color}" fill-opacity="${x.n ? 1 : 0.5}" stroke="#0A0D12" stroke-width="3"/>`;
+  });
+  // Coluna da direita: uma linha por raça.
+  const rx = 810, rh = 62;
+  series.forEach((x, i) => {
+    const y = 200 + i * rh, dc = dCol(x.diff);
+    c += `<rect x="${rx}" y="${y}" width="340" height="${rh - 8}" rx="14" fill="#161B22" stroke="#2A323D" fill-opacity="${x.n ? 1 : 0.6}"/><rect x="${rx}" y="${y}" width="8" height="${rh - 8}" rx="4" fill="${x.color}"/>`
+      + TX(rx + 26, y + 33, x.name, { size: 22, w: 600, fill: x.n ? '#E6EAF0' : '#9AA4B2' })
+      + TX(rx + 26, y + 49, x.n ? `${x.w}V · ${x.l}D` : 'sem partidas', { size: 13 })
+      + TX(rx + 236, y + 38, nf.format(x.now), { size: 36, w: 700, fill: '#FFFFFF', fam: 'b', a: 'end' })
+      + TX(rx + 326, y + 38, x.n ? (x.diff > 0 ? '▲ +' : x.diff < 0 ? '▼ −' : '＝ ') + (x.diff ? nf.format(Math.abs(x.diff)) : '0') : '—', { size: 20, w: 700, fill: x.n ? dc : '#9AA4B2', a: 'end' });
+  });
+  const tot = played.reduce((a, x) => a + x.n, 0), tw = played.reduce((a, x) => a + x.w, 0);
+  c += TX(70, 590, `${tot} partidas no período · ${Math.round((tw / tot) * 100)}% de vitórias`, { size: 22, w: 600, fill: '#E6EAF0' });
+  return wrap(1200, 630, lsHeader(tag) + c);
+}
+
 const SLIDES = [
   { id: 'classico', name: 'Clássico', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · Discord, X, LinkedIn',
     build: (rows) => wrap(1200, 630, lsHeader() + lsCols(rows) + footerUrl()) },
@@ -135,6 +185,9 @@ const SLIDES = [
       const best = rows.reduce((a, b) => (b.d30 > a.d30 ? b : a));
       return wrap(1200, 630, lsHeader(tag) + lsCols(rows, { best }) + footerUrl());
     } },
+  { id: 'wc3-24h', name: 'WC3 · 24h', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · evolução de cada raça nas últimas 24 horas', build: () => wc3PeriodCard(1, 'últimas 24h') },
+  { id: 'wc3-7d', name: 'WC3 · 7 dias', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · evolução de cada raça nos últimos 7 dias', build: () => wc3PeriodCard(7, 'últimos 7 dias') },
+  { id: 'wc3-30d', name: 'WC3 · 30 dias', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · evolução de cada raça nos últimos 30 dias', build: () => wc3PeriodCard(30, 'últimos 30 dias') },
   { id: 'stories', name: 'Stories 9:16', w: 1080, h: 1920, scale: 1, hint: 'Vertical 1080×1920 · Stories do Instagram e status do WhatsApp',
     build: (rows) => {
       const av = state.display?.avatar;

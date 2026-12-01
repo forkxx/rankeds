@@ -600,7 +600,7 @@ function homeWeekGame() {
   return `<a class="wg gc" href="#/${best.g.id}" style="--gc:${best.g.color}"><span class="pk">JOGO DA SEMANA</span><div class="ng-t">${icon(best.g.id, 30)}<b>${esc(best.g.name)}</b></div><div class="ng-n"><span class="num">+${nf.format(best.pc)}</span><span>pontos em 7 dias</span></div><small>${wr}</small></a>`;
 }
 function homeRefresh() {
-  return `<section class="refresh"><a class="cta" href="https://github.com/forkxx/rankeds/actions/workflows/collect.yml" target="_blank" rel="noopener">↻ Atualizar agora</a><span class="note">Abre o GitHub Actions: clique em “Run workflow” para coletar na hora (é preciso estar logado no GitHub). O site atualiza 1 a 2 minutos depois. Sem isso, a coleta roda sozinha a cada 6 horas.</span></section>`;
+  return `<section class="refresh"><a class="cta" href="https://github.com/forkxx/rankeds/actions/workflows/collect.yml" target="_blank" rel="noopener">↻ Atualizar agora</a><span class="note">Abre o GitHub Actions: clique em “Run workflow” para coletar na hora (é preciso estar logado no GitHub). O site atualiza 1 a 2 minutos depois. Sem isso, a coleta roda sozinha a cada 3 horas.</span></section>`;
 }
 function homeGoals() {
   const ev = (state.goals || []).map(evalGoal).filter((e) => e.status !== 'nodata' && !state.hhide.includes(e.g.id));
