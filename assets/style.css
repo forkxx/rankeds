@@ -225,3 +225,19 @@ a.card.gc:hover{border-color:var(--gc);box-shadow:0 0 30px -6px color-mix(in srg
   .bottomnav a[aria-current="page"]{color:var(--text);font-weight:700}
   body{padding-bottom:78px}
 }
+
+/* Gráfico comparativo de modos */
+.cmp{display:flex;flex-direction:column;gap:14px;margin-bottom:var(--gap,16px)}
+.cmpchips{display:flex;flex-wrap:wrap;gap:8px}
+.cmpchip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:500 14px Inter,sans-serif;cursor:pointer;min-height:40px}
+.cmpchip .sw{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.cmpchip b{font-variant-numeric:tabular-nums}
+.cmpchip i{font-style:normal;font-size:12px;font-weight:600}
+.cmpchip i.up{color:#4ADE80}.cmpchip i.down{color:#F87171}
+.cmpchip[aria-pressed="false"]{opacity:.45}
+.cmpchip[aria-pressed="false"] .sw{background:transparent;border:2px solid var(--c)}
+.cmpwrap{position:relative;touch-action:pan-y}
+.cmptip{gap:3px;min-width:150px}
+.cmprow{display:flex;align-items:center;gap:8px;font-size:13px}
+.cmprow i{width:8px;height:8px;border-radius:50%;flex:none}
+.cmprow b{margin-left:auto;padding-left:14px;font-size:13px;font-variant-numeric:tabular-nums}

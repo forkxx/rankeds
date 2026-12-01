@@ -230,6 +230,7 @@ function detail(id) {
       <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap"><span class="num big" data-count="${mode.rating}">${nf.format(mode.rating)}</span><span class="dl ${dv.cls}" style="font-size:18px">${dv.txt} <span>${dv.sub}</span></span></div></div>
       <div class="seg" role="group" aria-label="Modo de jogo">${cur.modes.map((m) => `<button class="segb" data-mode="${m.id}" aria-pressed="${m.id === mode.id}">${esc(m.label)}${m.stale ? ' <small>(T' + m.season + ')</small>' : ''}</button>`).join('')}</div>
     </section>
+    ${typeof compareChart === 'function' ? compareChart(id) : ''}
     <section class="bento"><div class="b8"><div class="panel" style="height:100%"><div class="hd"><h2>Evolução do rating</h2>
       <div class="btns"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://github.com/forkxx/rankeds/edit/main/config/notes.json" target="_blank" rel="noopener">+ Anotação</a>${ranges.map(([v, l]) => `<button class="btn" data-range="${v}" aria-pressed="${state.range === v}" ${state.range === v ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${l}</button>`).join('')}</div></div>
       ${chart(pts, g.color, proj, (state.notes || []).filter((n) => !n.game || n.game === id))}
