@@ -81,63 +81,108 @@ function lsCols(rows, o = {}) {
     return s;
   }).join('');
 }
-const glowDefs = (rows) => rows.map((r, i) => `<radialGradient id="glow${i}"><stop offset="0" stop-color="${r.g.color}" stop-opacity=".6"/><stop offset="1" stop-color="${r.g.color}" stop-opacity="0"/></radialGradient>`).join('');
 
 
-// Cartão "Warcraft III · evolução": uma linha por raça (1v1), no período escolhido, montada com as partidas (rating após cada jogo).
-function wc3PeriodCard(days, label) {
-  const g = GAMES.find((x) => x.id === 'wc3'), d = state.data.wc3, cur = d?.current; if (!g || !cur) return '';
+// Cartões "Warcraft III · evolução" (24h, 7 dias, 30 dias), montados com as partidas (rating após cada jogo).
+// Mesmo desenho em três formatos de post: horizontal 16:9, feed 1:1 e stories 9:16.
+function wc3Series(days) {
+  const d = state.data.wc3, cur = d?.current; if (!cur) return null;
   const colors = typeof CMP_COLORS !== 'undefined' ? CMP_COLORS : {};
   const order = ['1v1_human', '1v1_orc', '1v1_nightelf', '1v1_undead', '1v1_random'];
-  const now = Date.now(), cutoff = now - days * DAY;
-  const all = matchesOf('wc3');
+  const now = Date.now(), cutoff = now - days * DAY, all = matchesOf('wc3');
   const series = order.map((id) => cur.modes.find((m) => m.id === id)).filter(Boolean).map((m) => {
-    const id = m.id;
-    const ms = all.filter((x) => x.mode === m.id && x.rating != null).sort((a, b) => a.t.localeCompare(b.t));
+    const id = m.id, ms = all.filter((x) => x.mode === m.id && x.rating != null).sort((a, b) => a.t.localeCompare(b.t));
     const inside = ms.filter((x) => Date.parse(x.t) >= cutoff), before = ms.filter((x) => Date.parse(x.t) < cutoff).pop();
     const start = before ? before.rating : inside.length ? (inside[0].delta != null ? inside[0].rating - inside[0].delta : inside[0].rating) : m.rating;
     const pts = [[cutoff, start], ...inside.map((x) => [Date.parse(x.t), x.rating]), [now, inside.length ? inside[inside.length - 1].rating : start]];
     const w = inside.filter((x) => x.result === 'win').length, l = inside.filter((x) => x.result === 'loss').length;
     return { m, name: m.label.replace(/^1v1\s*/, ''), color: colors[id.split('_').pop()] ?? '#9AA4B2', pts, n: inside.length, w, l, now: pts[pts.length - 1][1], diff: pts[pts.length - 1][1] - start };
   });
-  const played = series.filter((x) => x.n);
-  const tag = TX(1150, 140, `WARCRAFT III · ${label.toUpperCase()}`, { size: 28, w: 700, fill: g.color, a: 'end' });
-  if (!played.length) return wrap(1200, 630, lsHeader(tag) + TX(600, 380, `Sem partidas de Warcraft III ${label.startsWith('últ') ? 'nas ' + label : 'no período'}`, { size: 40, w: 600, fill: '#E6EAF0', a: 'middle' }));
-  const X0 = 70, X1 = 760, Y0 = 215, Y1 = 520;
+  const played = series.filter((x) => x.n), tot = played.reduce((a, x) => a + x.n, 0), tw = played.reduce((a, x) => a + x.w, 0);
+  return { series, played, cutoff, now, tot, wr: tot ? Math.round((tw / tot) * 100) : null };
+}
+
+// Gráfico em degraus (o rating só muda quando há partida) dentro de box {x0,x1,y0,y1}.
+function periodChart(R, days, box, o) {
+  const { series, cutoff, now } = R, { x0, x1, y0, y1 } = box;
   const vs = series.flatMap((x) => x.pts.map((p) => p[1])), lo0 = Math.min(...vs), hi0 = Math.max(...vs);
   const step = hi0 - lo0 > 150 ? 50 : hi0 - lo0 > 60 ? 25 : hi0 - lo0 > 24 ? 10 : 5;
   const lo = Math.floor((lo0 - step * 0.4) / step) * step, hi = Math.ceil((hi0 + step * 0.4) / step) * step;
-  const X = (t) => X0 + ((t - cutoff) / (now - cutoff)) * (X1 - X0), Y = (v) => Y1 - ((v - lo) / (hi - lo)) * (Y1 - Y0);
+  const X = (t) => x0 + ((t - cutoff) / (now - cutoff)) * (x1 - x0), Y = (v) => y1 - ((v - lo) / (hi - lo)) * (y1 - y0);
   let c = '';
-  for (let v = lo; v <= hi; v += step) c += `<line x1="${X0}" y1="${Y(v).toFixed(1)}" x2="${X1}" y2="${Y(v).toFixed(1)}" stroke="#232A33"/>${TX(X0 - 10, Y(v) + 6, v, { size: 17, a: 'end' })}`;
+  for (let v = lo; v <= hi; v += step) c += `<line x1="${x0}" y1="${Y(v).toFixed(1)}" x2="${x1}" y2="${Y(v).toFixed(1)}" stroke="#232A33"/>${TX(x0 - 10, Y(v) + o.fs * 0.35, v, { size: o.fs, a: 'end' })}`;
   const fmt = (t) => (days <= 1 ? new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : new Date(t).toLocaleDateString('pt-BR', { day: '2-digit', month: 'short' }).replace('.', ''));
-  [0, 0.25, 0.5, 0.75, 1].forEach((f, i) => { c += TX(X0 + f * (X1 - X0), Y1 + 34, fmt(cutoff + f * (now - cutoff)), { size: 17, a: i === 0 ? 'start' : i === 4 ? 'end' : 'middle' }); });
-  // Quem não jogou fica por baixo, apagado; quem jogou por cima.
-  [...series].sort((a, b) => a.n - b.n).forEach((x) => {
+  [0, 0.25, 0.5, 0.75, 1].forEach((f, i) => { c += TX(x0 + f * (x1 - x0), y1 + o.fs * 2, fmt(cutoff + f * (now - cutoff)), { size: o.fs, a: i === 0 ? 'start' : i === 4 ? 'end' : 'middle' }); });
+  [...series].sort((a, b) => a.n - b.n).forEach((x) => { // quem não jogou fica por baixo, apagado
     const xy = x.pts.map((p) => [X(p[0]), Y(p[1])]);
     let dd = `M${xy[0][0].toFixed(1)},${xy[0][1].toFixed(1)}`; for (let i = 1; i < xy.length; i++) dd += ` H${xy[i][0].toFixed(1)} V${xy[i][1].toFixed(1)}`;
-    c += `<path d="${dd}" fill="none" stroke="${x.color}" stroke-width="${x.n ? 5 : 3}" stroke-opacity="${x.n ? 1 : 0.35}" stroke-linecap="round" stroke-linejoin="round"${x.n ? '' : ' stroke-dasharray="4 8"'}/><circle cx="${xy[xy.length - 1][0].toFixed(1)}" cy="${xy[xy.length - 1][1].toFixed(1)}" r="${x.n ? 8 : 5}" fill="${x.color}" fill-opacity="${x.n ? 1 : 0.5}" stroke="#0A0D12" stroke-width="3"/>`;
+    c += `<path d="${dd}" fill="none" stroke="${x.color}" stroke-width="${x.n ? o.sw : o.sw * 0.6}" stroke-opacity="${x.n ? 1 : 0.35}" stroke-linecap="round" stroke-linejoin="round"${x.n ? '' : ' stroke-dasharray="4 8"'}/><circle cx="${xy[xy.length - 1][0].toFixed(1)}" cy="${xy[xy.length - 1][1].toFixed(1)}" r="${x.n ? o.sw * 1.6 : o.sw}" fill="${x.color}" fill-opacity="${x.n ? 1 : 0.5}" stroke="#0A0D12" stroke-width="${o.sw * 0.6}"/>`;
   });
-  // Coluna da direita: uma linha por raça.
-  const rx = 810, rh = 62;
-  series.forEach((x, i) => {
-    const y = 200 + i * rh, dc = dCol(x.diff);
-    c += `<rect x="${rx}" y="${y}" width="340" height="${rh - 8}" rx="14" fill="#161B22" stroke="#2A323D" fill-opacity="${x.n ? 1 : 0.6}"/><rect x="${rx}" y="${y}" width="8" height="${rh - 8}" rx="4" fill="${x.color}"/>`
-      + TX(rx + 26, y + 33, x.name, { size: 22, w: 600, fill: x.n ? '#E6EAF0' : '#9AA4B2' })
-      + TX(rx + 26, y + 49, x.n ? `${x.w}V · ${x.l}D` : 'sem partidas', { size: 13 })
-      + TX(rx + 236, y + 38, nf.format(x.now), { size: 36, w: 700, fill: '#FFFFFF', fam: 'b', a: 'end' })
-      + TX(rx + 326, y + 38, x.n ? (x.diff > 0 ? '▲ +' : x.diff < 0 ? '▼ −' : '＝ ') + (x.diff ? nf.format(Math.abs(x.diff)) : '0') : '—', { size: 20, w: 700, fill: x.n ? dc : '#9AA4B2', a: 'end' });
-  });
-  const tot = played.reduce((a, x) => a + x.n, 0), tw = played.reduce((a, x) => a + x.w, 0);
-  c += TX(70, 590, `${tot} partidas no período · ${Math.round((tw / tot) * 100)}% de vitórias`, { size: 22, w: 600, fill: '#E6EAF0' });
-  return wrap(1200, 630, lsHeader(tag) + c);
+  return c;
+}
+
+// Uma linha por raça (rating, variação, V/D). Em linhas largas ganha uma barra de vitórias.
+function periodRow(x, y, w, h, r) {
+  const k = h / 54, dc = dCol(r.diff);
+  let c = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${14 * k}" fill="#161B22" stroke="#2A323D" fill-opacity="${r.n ? 1 : 0.6}"/><rect x="${x}" y="${y}" width="${8 * k}" height="${h}" rx="${4 * k}" fill="${r.color}"/>`
+    + TX(x + 26 * k, y + 33 * k, r.name, { size: 22 * k, w: 600, fill: r.n ? '#E6EAF0' : '#9AA4B2' })
+    + TX(x + 26 * k, y + 49 * k, r.n ? `${r.w}V · ${r.l}D` : 'sem partidas', { size: 13 * k })
+    + TX(x + w - 104 * k, y + 38 * k, nf.format(r.now), { size: 36 * k, w: 700, fill: '#FFFFFF', fam: 'b', a: 'end' })
+    + TX(x + w - 14 * k, y + 38 * k, r.n ? (r.diff > 0 ? '▲ +' : r.diff < 0 ? '▼ −' : '＝ ') + (r.diff ? nf.format(Math.abs(r.diff)) : '0') : '—', { size: 20 * k, w: 700, fill: r.n ? dc : '#9AA4B2', a: 'end' });
+  const bx = x + w * 0.42, bw = w - 250 * k - w * 0.42;
+  if (r.n && bw > 80) c += `<rect x="${bx.toFixed(1)}" y="${y + h / 2 - 5 * k}" width="${bw.toFixed(1)}" height="${10 * k}" rx="${5 * k}" fill="#232A33"/><rect x="${bx.toFixed(1)}" y="${y + h / 2 - 5 * k}" width="${(bw * r.w / (r.w + r.l || 1)).toFixed(1)}" height="${10 * k}" rx="${5 * k}" fill="#4ADE80"/>`;
+  return c;
+}
+
+const PERIOD_LABEL = { 1: 'últimas 24 horas', 7: 'últimos 7 dias', 30: 'últimos 30 dias' };
+const FORMATS_PERIOD = {
+  horizontal: { w: 1200, h: 630, scale: 2, name: 'Horizontal 16:9', hint: 'Paisagem 1200×630 · Discord, X, LinkedIn' },
+  feed: { w: 1080, h: 1080, scale: 1, name: 'Feed 1:1', hint: 'Quadrado 1080×1080 · feed do Instagram' },
+  stories: { w: 1080, h: 1920, scale: 1, name: 'Stories 9:16', hint: 'Vertical 1080×1920 · Stories e status do WhatsApp' },
+};
+
+function wc3PeriodCard(days, fmt) {
+  const g = GAMES.find((x) => x.id === 'wc3'), R = wc3Series(days); if (!g || !R) return '';
+  const F = FORMATS_PERIOD[fmt] ?? FORMATS_PERIOD.feed, label = PERIOD_LABEL[days], av = state.display?.avatar;
+  const { series, played } = R;
+  let head, y0, tag = '', body = '';
+  const empty = (cx, cy, size) => TX(cx, cy, `Sem partidas de Warcraft III ${days === 1 ? 'nas últimas 24 horas' : 'no período'}`, { size, w: 600, fill: '#E6EAF0', a: 'middle' });
+  if (fmt === 'horizontal') {
+    head = lsHeader(TX(1150, 140, `WARCRAFT III · ${label.toUpperCase()}`, { size: 28, w: 700, fill: g.color, a: 'end' }));
+    if (!played.length) return wrap(F.w, F.h, head + empty(600, 380, 40));
+    body = periodChart(R, days, { x0: 70, x1: 760, y0: 215, y1: 520 }, { fs: 17, sw: 5 })
+      + series.map((r, i) => periodRow(810, 200 + i * 62, 340, 54, r)).join('')
+      + TX(70, 590, `${R.tot} partidas no período · ${R.wr}% de vitórias`, { size: 22, w: 600, fill: '#E6EAF0' });
+  } else if (fmt === 'feed') {
+    head = (av ? `<image href="${esc(av)}" x="56" y="36" width="170" height="170" preserveAspectRatio="xMidYMid meet"/>` : '') + TX(av ? 248 : 60, 130, handleOf().toUpperCase(), { size: 110, w: 700, fill: '#FFFFFF', fam: 'b' }) + brandMark(av ? 250 : 62, 184, 34, { a: 'start' })
+      + TX(60, 272, 'WARCRAFT III', { size: 44, w: 700, fill: g.color, fam: 'b' }) + TX(60, 352, label.toUpperCase(), { size: 86, w: 700, fill: '#FFFFFF', fam: 'b' });
+    if (!played.length) return wrap(F.w, F.h, head + empty(540, 700, 44));
+    body = periodChart(R, days, { x0: 110, x1: 1020, y0: 390, y1: 640 }, { fs: 20, sw: 6 })
+      + series.map((r, i) => periodRow(60, 706 + i * 60, 960, 52, r)).join('')
+      + TX(60, 1040, `${R.tot} partidas · ${R.wr}% de vitórias`, { size: 26, w: 600, fill: '#E6EAF0' });
+  } else {
+    head = (av ? `<image href="${esc(av)}" x="390" y="90" width="300" height="300" preserveAspectRatio="xMidYMid meet"/>` : '') + TX(540, 520, handleOf().toUpperCase(), { size: 150, w: 700, fill: '#FFFFFF', fam: 'b', a: 'middle' }) + brandMark(540, 590, 46, { a: 'middle' })
+      + TX(540, 700, 'WARCRAFT III', { size: 56, w: 700, fill: g.color, fam: 'b', a: 'middle' }) + TX(540, 800, label.toUpperCase(), { size: 110, w: 700, fill: '#FFFFFF', fam: 'b', a: 'middle' });
+    if (!played.length) return wrap(F.w, F.h, head + empty(540, 1100, 52));
+    body = periodChart(R, days, { x0: 120, x1: 1020, y0: 860, y1: 1160 }, { fs: 24, sw: 7 })
+      + series.map((r, i) => periodRow(60, 1250 + i * 106, 960, 96, r)).join('')
+      + TX(540, 1840, `${R.tot} partidas · ${R.wr}% de vitórias`, { size: 34, w: 600, fill: '#E6EAF0', a: 'middle' });
+  }
+  return wrap(F.w, F.h, head + body);
+}
+
+// Legenda pronta para colar no post.
+function wc3Caption(days) {
+  const R = wc3Series(days); if (!R) return '';
+  const label = PERIOD_LABEL[days];
+  if (!R.played.length) return `⚔️ Warcraft III · ${label}\n\nSem partidas no período. Volto já!\n\n${handleOf()} · rankeds`;
+  const row = (r) => `${r.name}: ${nf.format(r.now)}${r.n ? ` (${r.diff > 0 ? '▲ +' : r.diff < 0 ? '▼ −' : '＝ '}${Math.abs(r.diff)}) · ${r.w}V ${r.l}D` : ' · sem partidas'}`;
+  return `⚔️ Warcraft III · ${label}\n\n${R.series.map(row).join('\n')}\n\n${R.tot} partidas · ${R.wr}% de vitórias\n\n${handleOf()} · rankeds`;
 }
 
 const SLIDES = [
   { id: 'classico', name: 'Clássico', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · Discord, X, LinkedIn',
     build: (rows) => wrap(1200, 630, lsHeader() + lsCols(rows) + footerUrl()) },
-  { id: 'brilho', name: 'Brilho de cor', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · halo na cor de cada jogo',
-    build: (rows) => wrap(1200, 630, lsHeader() + lsCols(rows, { glow: true }) + footerUrl(), glowDefs(rows)) },
   { id: 'pilulas', name: 'Variação em pílula', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · variação em destaque',
     build: (rows) => wrap(1200, 630, lsHeader() + lsCols(rows, { pill: true }) + footerUrl()) },
   { id: 'marca', name: 'Textura', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · grade sutil no fundo',
@@ -172,7 +217,7 @@ const SLIDES = [
       }).join('');
       return wrap(1200, 630, lsHeader(TX(1150, 140, lbl + ' → hoje', { size: 24, a: 'end' })) + body);
     } },
-  { id: 'warcraft', name: 'Só Warcraft III', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · uma coluna por raça do 1v1',
+  { id: 'warcraft', name: 'Só Warcraft III', game: 'wc3', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · uma coluna por raça do 1v1',
     build: () => {
       const g = GAMES.find((x) => x.id === 'wc3'), d = state.data.wc3, cur = d?.current; if (!g || !cur) return '';
       const order = ['1v1_human', '1v1_orc', '1v1_nightelf', '1v1_undead', '1v1_random'];
@@ -185,9 +230,9 @@ const SLIDES = [
       const best = rows.reduce((a, b) => (b.d30 > a.d30 ? b : a));
       return wrap(1200, 630, lsHeader(tag) + lsCols(rows, { best }) + footerUrl());
     } },
-  { id: 'wc3-24h', name: 'WC3 · 24h', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · evolução de cada raça nas últimas 24 horas', build: () => wc3PeriodCard(1, 'últimas 24h') },
-  { id: 'wc3-7d', name: 'WC3 · 7 dias', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · evolução de cada raça nos últimos 7 dias', build: () => wc3PeriodCard(7, 'últimos 7 dias') },
-  { id: 'wc3-30d', name: 'WC3 · 30 dias', w: 1200, h: 630, scale: 2, hint: 'Paisagem 1200×630 · evolução de cada raça nos últimos 30 dias', build: () => wc3PeriodCard(30, 'últimos 30 dias') },
+  { id: 'wc3-24h', name: 'WC3 · 24h', game: 'wc3', period: true, caption: () => wc3Caption(1), build: (_, f) => wc3PeriodCard(1, f) },
+  { id: 'wc3-7d', name: 'WC3 · 7 dias', game: 'wc3', period: true, caption: () => wc3Caption(7), build: (_, f) => wc3PeriodCard(7, f) },
+  { id: 'wc3-30d', name: 'WC3 · 30 dias', game: 'wc3', period: true, caption: () => wc3Caption(30), build: (_, f) => wc3PeriodCard(30, f) },
   { id: 'stories', name: 'Stories 9:16', w: 1080, h: 1920, scale: 1, hint: 'Vertical 1080×1920 · Stories do Instagram e status do WhatsApp',
     build: (rows) => {
       const av = state.display?.avatar;
@@ -217,28 +262,50 @@ const SLIDES = [
     } },
 ];
 
-function slideSvg(sl, rows) { try { return rows.length ? sl.build(rows) : ''; } catch (e) { return ''; } }
+// Slides com formatos (os de período) trocam de medida conforme o formato escolhido.
+const curFmt = () => (state.cfmt && FORMATS_PERIOD[state.cfmt] ? state.cfmt : 'feed');
+const slideDims = (sl) => (sl.period ? FORMATS_PERIOD[curFmt()] : sl);
+function slideSvg(sl, rows) { try { return sl.period ? sl.build(rows, curFmt()) : rows.length ? sl.build(rows) : ''; } catch (e) { return ''; } }
+// Filtro por jogo: TODOS mostra tudo; cada jogo com formatos próprios ganha um botão.
+const slideGames = () => [...new Set(SLIDES.map((s) => s.game).filter(Boolean))];
+const visibleSlides = () => SLIDES.map((s, k) => k).filter((k) => !state.cgame || state.cgame === 'all' || SLIDES[k].game === state.cgame);
+function curSlide() {
+  const vis = visibleSlides();
+  if (!vis.includes(state.cslide)) state.cslide = vis[0] ?? 0;
+  return state.cslide;
+}
+function moveSlide(dir) {
+  const vis = visibleSlides(), at = vis.indexOf(curSlide());
+  state.cslide = vis[(((at + dir) % vis.length) + vis.length) % vis.length];
+}
 
 function cardPage() {
   const rows = cardRows();
-  const i = Math.min(Math.max(state.cslide || 0, 0), SLIDES.length - 1), sl = SLIDES[i];
+  const vis = visibleSlides(), i = curSlide(), sl = SLIDES[i], dim = slideDims(sl);
   const svg = slideSvg(sl, rows);
-  const portrait = sl.h > sl.w;
+  const portrait = dim.h > dim.w;
   const view = svg
-    ? `<div class="csview${portrait ? ' port' : ''}" style="--ar:${sl.w}/${sl.h}">${svg}</div>`
+    ? `<div class="csview${portrait ? ' port' : ''}" style="--ar:${dim.w}/${dim.h}">${svg}</div>`
     : `<div class="csview"><div class="empty">${rows.length ? 'Este formato precisa de dados que ainda não foram coletados.' : 'Ainda não há dados para montar o cartão.'}</div></div>`;
-  const chips = SLIDES.map((s, k) => `<button class="btn" data-csi="${k}" aria-pressed="${k === i}" ${k === i ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${esc(s.name)}</button>`).join('');
+  const gpress = (id, txt) => `<button class="btn" data-cgame="${id}" aria-pressed="${(state.cgame || 'all') === id}" ${(state.cgame || 'all') === id ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${txt}</button>`;
+  const gfilter = `<div class="btns csgames" role="group" aria-label="Filtrar por jogo">${gpress('all', 'TODOS')}${slideGames().map((id) => gpress(id, esc((GAMES.find((x) => x.id === id)?.name ?? id).toUpperCase()))).join('')}</div>`;
+  const chips = vis.map((k) => { const s = SLIDES[k]; return `<button class="btn" data-csi="${k}" aria-pressed="${k === i}" ${k === i ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${esc(s.name)}</button>`; }).join('');
+  const fmts = sl.period ? `<div class="btns csfmts" role="group" aria-label="Formato do post">${Object.entries(FORMATS_PERIOD).map(([id, f]) => `<button class="btn" data-cfmt="${id}" aria-pressed="${curFmt() === id}" ${curFmt() === id ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${esc(f.name)}</button>`).join('')}</div>` : '';
+  const cap = sl.period && sl.caption ? `<div class="cscap"><div class="hd"><b>Legenda para postar</b><button class="btn" data-act="copycap">Copiar legenda</button></div><textarea readonly rows="9" id="cscaptext">${esc(sl.caption())}</textarea></div>` : '';
   $app.innerHTML = `<section class="ghd"><div><h1>Cartão do jogador</h1><p class="lead">Escolha um formato, teste os diferentes visuais e baixe o PNG pronto para postar.</p></div>
       <button class="cta" data-act="dlcard"${svg ? '' : ' disabled'}>Baixar PNG</button></section>
+    ${gfilter}
     <section class="cs"><button class="csnav" data-cs="-1" aria-label="Formato anterior">‹</button>${view}<button class="csnav" data-cs="1" aria-label="Próximo formato">›</button></section>
-    <div class="csinfo"><b>${i + 1} / ${SLIDES.length} · ${esc(sl.name)}</b><span>${esc(sl.hint)}</span></div>
+    <div class="csinfo"><b>${vis.indexOf(i) + 1} / ${vis.length} · ${esc(sl.name)}</b><span>${esc(dim.hint ?? '')}</span></div>
+    ${fmts}
     <div class="btns csdots" role="group" aria-label="Formatos do cartão">${chips}</div>
+    ${cap}
     <span class="note">Cada jogo aparece com o modo que mais ganhou rating em 30 dias. No AoE2 e no AoM o padrão é o 1v1, e o Team só entra se ganhou mais. Use as setas do teclado ou os botões para trocar de formato. Mude os destaques em config/display.json.</span>`;
 }
 
 async function downloadCard() {
   const live = document.getElementById('sharecard'); if (!live) return;
-  const sl = SLIDES[Math.min(Math.max(state.cslide || 0, 0), SLIDES.length - 1)];
+  const sl = SLIDES[curSlide()], dim = slideDims(sl);
   const svg = live.cloneNode(true);
   for (const im of svg.querySelectorAll('image')) { // imagens externas não carregam dentro de SVG exportado: embute em base64
     try {
@@ -247,22 +314,28 @@ async function downloadCard() {
       im.setAttribute('href', url);
     } catch { im.remove(); }
   }
-  const W = Math.round(sl.w * sl.scale), H = Math.round(sl.h * sl.scale);
+  const W = Math.round(dim.w * dim.scale), H = Math.round(dim.h * dim.scale);
   const img = new Image();
   img.onload = () => {
     const c = document.createElement('canvas'); c.width = W; c.height = H;
     c.getContext('2d').drawImage(img, 0, 0, W, H);
-    c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `rankeds-${sl.id}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
+    c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `rankeds-${sl.id}${sl.period ? '-' + curFmt() : ''}.png`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); });
   };
   img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
 }
 
 $app.addEventListener('click', (e) => {
-  const n = e.target.closest('[data-cs]'), k = e.target.closest('[data-csi]');
-  if (n) { state.cslide = (((state.cslide || 0) + Number(n.dataset.cs)) % SLIDES.length + SLIDES.length) % SLIDES.length; render(); }
+  const n = e.target.closest('[data-cs]'), k = e.target.closest('[data-csi]'), gm = e.target.closest('[data-cgame]'), ff = e.target.closest('[data-cfmt]'), cp = e.target.closest('[data-act="copycap"]');
+  if (n) { moveSlide(Number(n.dataset.cs)); render(); }
   if (k) { state.cslide = Number(k.dataset.csi); render(); }
+  if (gm) { state.cgame = gm.dataset.cgame; render(); }
+  if (ff) { state.cfmt = ff.dataset.cfmt; render(); }
+  if (cp) {
+    const t = document.getElementById('cscaptext'); if (!t) return;
+    (navigator.clipboard?.writeText(t.value) ?? Promise.reject()).then(() => { cp.textContent = 'Copiado ✓'; }, () => { t.select(); cp.textContent = 'Selecionado: Ctrl+C'; });
+  }
 });
 document.addEventListener('keydown', (e) => {
   if (location.hash !== '#/cartao' || e.target.closest?.('input,textarea,select')) return;
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { state.cslide = (((state.cslide || 0) + (e.key === 'ArrowRight' ? 1 : -1)) % SLIDES.length + SLIDES.length) % SLIDES.length; render(); }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { moveSlide(e.key === 'ArrowRight' ? 1 : -1); render(); }
 });
