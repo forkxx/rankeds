@@ -1,7 +1,7 @@
 {
   "game": "chess",
   "ok": true,
-  "fetchedAt": "2026-12-02T06:00:34.742Z",
+  "fetchedAt": "2026-12-02T09:00:38.477Z",
   "player": {
     "name": "Maximilian Rox",
     "id": "163731237",
@@ -12,14 +12,14 @@
     {
       "id": "rapid",
       "label": "Rapid",
-      "rating": 693,
+      "rating": 673,
       "peak": 886,
       "rank": null,
       "tier": null,
-      "wins": 226,
-      "losses": 229,
+      "wins": 227,
+      "losses": 232,
       "draws": 27,
-      "lastGameAt": "2026-12-02T05:55:06.000Z"
+      "lastGameAt": "2026-12-02T07:14:33.000Z"
     },
     {
       "id": "blitz",
@@ -59,6 +59,38 @@
     }
   ],
   "recent": [
+    {
+      "playedAt": "2026-12-02T07:14:33.000Z",
+      "mode": "rapid",
+      "result": "win",
+      "ratingAfter": 673,
+      "opponent": "ganesh5986 (649)",
+      "detail": "https://www.chess.com/game/live/188511545216"
+    },
+    {
+      "playedAt": "2026-12-02T06:39:16.000Z",
+      "mode": "rapid",
+      "result": "loss",
+      "ratingAfter": 665,
+      "opponent": "BillRob100 (660)",
+      "detail": "https://www.chess.com/game/live/188510241862"
+    },
+    {
+      "playedAt": "2026-12-02T06:09:17.000Z",
+      "mode": "rapid",
+      "result": "loss",
+      "ratingAfter": 674,
+      "opponent": "Easton5 (611)",
+      "detail": "https://www.chess.com/game/live/188509970940"
+    },
+    {
+      "playedAt": "2026-12-02T06:02:49.000Z",
+      "mode": "rapid",
+      "result": "loss",
+      "ratingAfter": 684,
+      "opponent": "AzFt2020 (684)",
+      "detail": "https://www.chess.com/game/live/188509651372"
+    },
     {
       "playedAt": "2026-12-02T05:55:06.000Z",
       "mode": "rapid",
@@ -106,38 +138,6 @@
       "ratingAfter": 690,
       "opponent": "XRomanticCatX (673)",
       "detail": "https://www.chess.com/game/live/187461059568"
-    },
-    {
-      "playedAt": "2026-11-12T08:15:59.000Z",
-      "mode": "rapid",
-      "result": "draw",
-      "ratingAfter": 682,
-      "opponent": "jerzykaczmarski (662)",
-      "detail": "https://www.chess.com/game/live/187035311438"
-    },
-    {
-      "playedAt": "2026-11-12T07:42:07.000Z",
-      "mode": "rapid",
-      "result": "win",
-      "ratingAfter": 682,
-      "opponent": "Chiggnburns (660)",
-      "detail": "https://www.chess.com/game/live/187034503890"
-    },
-    {
-      "playedAt": "2026-11-11T07:59:18.000Z",
-      "mode": "rapid",
-      "result": "win",
-      "ratingAfter": 674,
-      "opponent": "lowkeywashedd (694)",
-      "detail": "https://www.chess.com/game/live/186965445896"
-    },
-    {
-      "playedAt": "2026-11-11T07:29:22.000Z",
-      "mode": "rapid",
-      "result": "win",
-      "ratingAfter": 665,
-      "opponent": "OSAR_1 (665)",
-      "detail": "https://www.chess.com/game/live/186965067466"
     }
   ]
 }
