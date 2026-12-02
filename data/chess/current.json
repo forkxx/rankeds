@@ -1,7 +1,7 @@
 {
   "game": "chess",
   "ok": true,
-  "fetchedAt": "2026-12-02T04:50:40.020Z",
+  "fetchedAt": "2026-12-02T06:00:34.742Z",
   "player": {
     "name": "Maximilian Rox",
     "id": "163731237",
@@ -12,14 +12,14 @@
     {
       "id": "rapid",
       "label": "Rapid",
-      "rating": 710,
+      "rating": 693,
       "peak": 886,
       "rank": null,
       "tier": null,
       "wins": 226,
-      "losses": 227,
+      "losses": 229,
       "draws": 27,
-      "lastGameAt": "2026-11-25T09:04:31.000Z"
+      "lastGameAt": "2026-12-02T05:55:06.000Z"
     },
     {
       "id": "blitz",
@@ -59,6 +59,22 @@
     }
   ],
   "recent": [
+    {
+      "playedAt": "2026-12-02T05:55:06.000Z",
+      "mode": "rapid",
+      "result": "loss",
+      "ratingAfter": 693,
+      "opponent": "hamada7277 (666)",
+      "detail": "https://www.chess.com/game/live/188509094214"
+    },
+    {
+      "playedAt": "2026-12-02T05:41:26.000Z",
+      "mode": "rapid",
+      "result": "loss",
+      "ratingAfter": 702,
+      "opponent": "white029 (726)",
+      "detail": "https://www.chess.com/game/live/188507652364"
+    },
     {
       "playedAt": "2026-11-25T09:04:31.000Z",
       "mode": "rapid",
@@ -122,22 +138,6 @@
       "ratingAfter": 665,
       "opponent": "OSAR_1 (665)",
       "detail": "https://www.chess.com/game/live/186965067466"
-    },
-    {
-      "playedAt": "2026-11-05T04:46:24.000Z",
-      "mode": "rapid",
-      "result": "win",
-      "ratingAfter": 656,
-      "opponent": "jajabongi (728)",
-      "detail": "https://www.chess.com/game/live/186565261416"
-    },
-    {
-      "playedAt": "2026-10-31T10:32:27.000Z",
-      "mode": "rapid",
-      "result": "win",
-      "ratingAfter": 646,
-      "opponent": "pawansinghwayu (498)",
-      "detail": "https://www.chess.com/game/live/186269979894"
     }
   ]
 }
