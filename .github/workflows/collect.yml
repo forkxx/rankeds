@@ -2,8 +2,17 @@ name: collect
 
 on:
   schedule:
-    - cron: '17 */3 * * *'
+    # Duas vezes por hora (minutos 17 e 47): o GitHub atrasa ou pula agendamentos, então a chamada
+    # seguinte cobre. A coleta de verdade acontece uma vez por janela de 3 h (00, 03, 06... UTC);
+    # as demais chamadas da mesma janela só repetem se algum jogo falhou (passo "Janela de coleta").
+    # Um agendador de fora (cron-job.org) pode chamar este workflow com agendada=true.
+    - cron: '17,47 * * * *'
   workflow_dispatch:
+    inputs:
+      agendada:
+        description: 'Só coletar se esta janela de 3 h ainda não foi coletada (usado pelo agendador externo)'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['scripts/**', 'config/**', '.github/workflows/collect.yml']
@@ -23,14 +32,38 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Janela de coleta
+        id: gate
+        env:
+          # Execução manual (agendada=false) e push sempre coletam.
+          GATED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.agendada) }}
+        run: |
+          node -e "
+            const fs = require('fs');
+            let skip = false;
+            if (process.env.GATED === 'true') {
+              try {
+                const m = JSON.parse(fs.readFileSync('data/meta.json', 'utf8'));
+                const now = new Date(), H = 3;
+                const slot = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), Math.floor(now.getUTCHours() / H) * H);
+                const allOk = Object.values(m.games || {}).every((g) => g.ok);
+                skip = Date.parse(m.generatedAt) >= slot && allOk;
+              } catch {}
+            }
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'skip=' + skip + '\n');
+            console.log(skip ? 'Janela já coletada: nada a fazer.' : 'Coletando.');
+          "
       - name: Coletar dados
+        if: steps.gate.outputs.skip != 'true'
         run: node scripts/collect.mjs
       - name: Gerar imagem de pré-visualização (Open Graph)
+        if: steps.gate.outputs.skip != 'true'
         run: |
           npm install --no-save --no-audit --no-fund @resvg/resvg-js
           node scripts/og.mjs
         continue-on-error: true
       - name: Commitar dados
+        if: steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "rankeds-bot"
           git config user.email "rankeds-bot@users.noreply.github.com"
