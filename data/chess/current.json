@@ -1,7 +1,7 @@
 {
   "game": "chess",
   "ok": true,
-  "fetchedAt": "2026-12-03T18:00:43.045Z",
+  "fetchedAt": "2026-12-03T21:00:38.877Z",
   "player": {
     "name": "Maximilian Rox",
     "id": "163731237",
@@ -12,14 +12,14 @@
     {
       "id": "rapid",
       "label": "Rapid",
-      "rating": 667,
+      "rating": 666,
       "peak": 886,
       "rank": null,
       "tier": null,
-      "wins": 229,
-      "losses": 235,
-      "draws": 27,
-      "lastGameAt": "2026-12-03T17:30:37.000Z"
+      "wins": 230,
+      "losses": 236,
+      "draws": 28,
+      "lastGameAt": "2026-12-03T18:38:59.000Z"
     },
     {
       "id": "blitz",
@@ -59,6 +59,30 @@
     }
   ],
   "recent": [
+    {
+      "playedAt": "2026-12-03T18:38:59.000Z",
+      "mode": "rapid",
+      "result": "win",
+      "ratingAfter": 666,
+      "opponent": "K4dugameplays (658)",
+      "detail": "https://www.chess.com/game/live/188643101126"
+    },
+    {
+      "playedAt": "2026-12-03T18:34:39.000Z",
+      "mode": "rapid",
+      "result": "loss",
+      "ratingAfter": 658,
+      "opponent": "paige_h1 (648)",
+      "detail": "https://www.chess.com/game/live/188641493078"
+    },
+    {
+      "playedAt": "2026-12-03T18:14:11.000Z",
+      "mode": "rapid",
+      "result": "draw",
+      "ratingAfter": 667,
+      "opponent": "R88mam (663)",
+      "detail": "https://www.chess.com/game/live/188638022208"
+    },
     {
       "playedAt": "2026-12-03T17:30:37.000Z",
       "mode": "rapid",
@@ -114,30 +138,6 @@
       "ratingAfter": 665,
       "opponent": "BillRob100 (660)",
       "detail": "https://www.chess.com/game/live/188510241862"
-    },
-    {
-      "playedAt": "2026-12-02T06:09:17.000Z",
-      "mode": "rapid",
-      "result": "loss",
-      "ratingAfter": 674,
-      "opponent": "Easton5 (611)",
-      "detail": "https://www.chess.com/game/live/188509970940"
-    },
-    {
-      "playedAt": "2026-12-02T06:02:49.000Z",
-      "mode": "rapid",
-      "result": "loss",
-      "ratingAfter": 684,
-      "opponent": "AzFt2020 (684)",
-      "detail": "https://www.chess.com/game/live/188509651372"
-    },
-    {
-      "playedAt": "2026-12-02T05:55:06.000Z",
-      "mode": "rapid",
-      "result": "loss",
-      "ratingAfter": 693,
-      "opponent": "hamada7277 (666)",
-      "detail": "https://www.chess.com/game/live/188509094214"
     }
   ]
 }

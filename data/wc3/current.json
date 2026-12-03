@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-03T18:00:47.339Z",
+  "fetchedAt": "2026-12-03T21:00:44.633Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -28,32 +28,32 @@
     {
       "id": "1v1_orc",
       "label": "1v1 Orc",
-      "rating": 1516,
+      "rating": 1526,
       "peak": null,
-      "rank": 36,
+      "rank": 28,
       "tier": null,
-      "wins": 31,
+      "wins": 32,
       "losses": 35,
       "draws": null,
-      "lastGameAt": "2026-11-18T22:14:25.323Z",
+      "lastGameAt": "2026-12-03T19:23:05.741Z",
       "season": 25,
       "stale": false,
-      "percentile": 25
+      "percentile": 24
     },
     {
       "id": "1v1_nightelf",
       "label": "1v1 Night Elf",
-      "rating": 1486,
+      "rating": 1496,
       "peak": null,
-      "rank": 12,
+      "rank": 96,
       "tier": null,
-      "wins": 16,
+      "wins": 17,
       "losses": 19,
       "draws": null,
-      "lastGameAt": "2026-11-21T03:02:54.985Z",
+      "lastGameAt": "2026-12-03T19:49:50.929Z",
       "season": 25,
       "stale": false,
-      "percentile": 27.5
+      "percentile": 26.7
     },
     {
       "id": "direct_strike",
@@ -68,7 +68,7 @@
       "lastGameAt": "2026-11-07T18:49:03.462Z",
       "season": 25,
       "stale": false,
-      "percentile": 20.2
+      "percentile": 20.3
     },
     {
       "id": "mini_dota",
@@ -83,7 +83,7 @@
       "lastGameAt": "2026-09-03T22:00:10.364Z",
       "season": 25,
       "stale": false,
-      "percentile": 10.7
+      "percentile": 10.6
     },
     {
       "id": "1v1_random",
@@ -193,6 +193,22 @@
   ],
   "recent": [
     {
+      "playedAt": "2026-12-03T19:49:50.929Z",
+      "mode": "1v1_nightelf",
+      "result": "win",
+      "ratingAfter": 1496,
+      "opponent": "khis · Springtime",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-03T19:23:05.741Z",
+      "mode": "1v1_orc",
+      "result": "win",
+      "ratingAfter": 1526,
+      "opponent": "Magoo · Scrimmage",
+      "detail": null
+    },
+    {
       "playedAt": "2026-11-21T03:02:54.985Z",
       "mode": "1v1_nightelf",
       "result": "win",
@@ -254,22 +270,6 @@
       "result": "win",
       "ratingAfter": 1481,
       "opponent": "cs7792b · Tidehunters",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-11-19T19:48:41.759Z",
-      "mode": "1v1_nightelf",
-      "result": "loss",
-      "ratingAfter": 1469,
-      "opponent": "JustMe · Tidehunters",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-11-19T19:37:41.684Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1481,
-      "opponent": "XejQuM33 · Fading Autumn",
       "detail": null
     }
   ]
