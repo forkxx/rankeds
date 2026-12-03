@@ -248,3 +248,12 @@ a.card.gc:hover{border-color:var(--gc);box-shadow:0 0 30px -6px color-mix(in srg
 .cscap{margin-top:16px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px}
 .cscap .hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .cscap textarea{width:100%;resize:vertical;background:#0E1116;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 Inter,sans-serif}
+
+/* Rodapé com botão de instalar */
+.foot{flex-direction:column;justify-content:flex-start;gap:14px;border-top:1px solid var(--line);padding-top:20px;margin-top:8px}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.foot-brand{display:inline-flex;align-items:center;gap:10px;font:700 18px/1 "Barlow Condensed",Inter,sans-serif;letter-spacing:.06em;color:var(--text)}
+.foot-install{display:inline-flex;align-items:center;gap:8px;min-height:40px}
+.foot-install[hidden]{display:none}
+.foot-hint{margin:0;font-size:13px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.foot-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
