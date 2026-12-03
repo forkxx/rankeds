@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-02T21:00:43.896Z",
+  "fetchedAt": "2026-12-03T00:00:42.057Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -38,7 +38,7 @@
       "lastGameAt": "2026-11-18T22:14:25.323Z",
       "season": 25,
       "stale": false,
-      "percentile": 25
+      "percentile": 25.1
     },
     {
       "id": "1v1_nightelf",
@@ -68,7 +68,7 @@
       "lastGameAt": "2026-11-07T18:49:03.462Z",
       "season": 25,
       "stale": false,
-      "percentile": 20.2
+      "percentile": 20.3
     },
     {
       "id": "mini_dota",
