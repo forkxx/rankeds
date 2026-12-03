@@ -1,7 +1,7 @@
 {
   "game": "chess",
   "ok": true,
-  "fetchedAt": "2026-12-03T03:00:36.250Z",
+  "fetchedAt": "2026-12-03T06:00:38.783Z",
   "player": {
     "name": "Maximilian Rox",
     "id": "163731237",
@@ -12,14 +12,14 @@
     {
       "id": "rapid",
       "label": "Rapid",
-      "rating": 666,
+      "rating": 667,
       "peak": 886,
       "rank": null,
       "tier": null,
-      "wins": 227,
-      "losses": 233,
+      "wins": 228,
+      "losses": 234,
       "draws": 27,
-      "lastGameAt": "2026-12-03T02:51:42.000Z"
+      "lastGameAt": "2026-12-03T03:38:57.000Z"
     },
     {
       "id": "blitz",
@@ -59,6 +59,22 @@
     }
   ],
   "recent": [
+    {
+      "playedAt": "2026-12-03T03:38:57.000Z",
+      "mode": "rapid",
+      "result": "loss",
+      "ratingAfter": 667,
+      "opponent": "alpinedude013053 (648)",
+      "detail": "https://www.chess.com/game/live/188586966760"
+    },
+    {
+      "playedAt": "2026-12-03T03:17:15.000Z",
+      "mode": "rapid",
+      "result": "win",
+      "ratingAfter": 676,
+      "opponent": "Edgar559 (728)",
+      "detail": "https://www.chess.com/game/live/188585746974"
+    },
     {
       "playedAt": "2026-12-03T02:51:42.000Z",
       "mode": "rapid",
@@ -122,22 +138,6 @@
       "ratingAfter": 710,
       "opponent": "krishnavardhan21 (733)",
       "detail": "https://www.chess.com/game/live/187970831110"
-    },
-    {
-      "playedAt": "2026-11-25T08:32:44.000Z",
-      "mode": "rapid",
-      "result": "draw",
-      "ratingAfter": 701,
-      "opponent": "Opandow (716)",
-      "detail": "https://www.chess.com/game/live/187970109974"
-    },
-    {
-      "playedAt": "2026-11-25T08:16:59.000Z",
-      "mode": "rapid",
-      "result": "win",
-      "ratingAfter": 701,
-      "opponent": "Karmonium (773)",
-      "detail": "https://www.chess.com/game/live/187969826048"
     }
   ]
 }
