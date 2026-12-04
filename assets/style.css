@@ -318,3 +318,4 @@ h2,.hd h2{font-size:20px}h2.grp{font-size:14px;font-weight:600;letter-spacing:.0
 .hd .tipbtn,.hd2 .tipbtn{margin-right:auto}
 .img.avatar,img.avatar{object-fit:cover;background:var(--card)}
 .gamebar[hidden]{display:none}
+.csgames .btn{display:inline-flex;align-items:center;gap:8px}

@@ -4,6 +4,7 @@
 
 const FB = "'Barlow Condensed','Arial Narrow',Arial,sans-serif", FI = 'Inter,Arial,sans-serif';
 const TX = (x, y, s, o = {}) => `<text x="${x}" y="${y}" font-family="${o.fam === 'b' ? FB : FI}" font-size="${o.size ?? 20}" font-weight="${o.w ?? 400}" fill="${o.fill ?? '#9AA4B2'}" text-anchor="${o.a ?? 'start'}">${esc(String(s))}</text>`;
+const modeHref = (gid, mid) => (gid === 'wc3' && typeof WC3_RACES !== 'undefined' && WC3_RACES[mid] ? `assets/icons/wc3-${WC3_RACES[mid]}.png` : state.display?.icons?.[gid]);
 const gIco = (r, x, y, s) => r.href
   ? `<image href="${esc(r.href)}" x="${x}" y="${y}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid meet"/>`
   : `<g transform="translate(${x},${y}) scale(${s / 24})" fill="${r.g.color}">${ICONS[r.g.id] ?? ''}</g>`;
@@ -37,7 +38,7 @@ function cardRows() {
     const d = state.data[g.id]; if (!d?.current) return null;
     const m = cardMode(g, d); if (!m) return null;
     const pts = toPts(d.history[m.id]), dl = delta(pts, 30);
-    return { g, m, pts, dl, d30: dl?.value ?? 0, peak: peakOf(m, pts), href: state.display?.icons?.[g.id], title: g.name, sub: m.label };
+    return { g, m, pts, dl, d30: dl?.value ?? 0, peak: peakOf(m, pts), href: modeHref(g.id, m.id), title: g.name, sub: m.label };
   }).filter(Boolean);
 }
 function weekStats() {
@@ -223,7 +224,7 @@ const SLIDES = [
       const order = ['1v1_human', '1v1_orc', '1v1_nightelf', '1v1_undead', '1v1_random'];
       const rows = order.map((id) => cur.modes.find((m) => m.id === id)).filter(Boolean).map((m) => {
         const pts = toPts(d.history[m.id]), dl = delta(pts, 30);
-        return { g, m, pts, dl, d30: dl?.value ?? 0, peak: peakOf(m, pts), href: state.display?.icons?.wc3, title: m.label.replace(/^1v1\s*/, ''), sub: '1v1' };
+        return { g, m, pts, dl, d30: dl?.value ?? 0, peak: peakOf(m, pts), href: modeHref('wc3', m.id), title: m.label.replace(/^1v1\s*/, ''), sub: '1v1' };
       });
       if (!rows.length) return '';
       const tag = TX(1150, 140, 'WARCRAFT III', { size: 28, w: 700, fill: g.color, a: 'end' });
@@ -287,7 +288,7 @@ function cardPage() {
   const view = svg
     ? `<div class="csview${portrait ? ' port' : ''}" style="--ar:${dim.w}/${dim.h}">${svg}</div>`
     : `<div class="csview"><div class="empty">${rows.length ? 'Este formato precisa de dados que ainda não foram coletados.' : 'Ainda não há dados para montar o cartão.'}</div></div>`;
-  const gpress = (id, txt) => `<button class="btn" data-cgame="${id}" aria-pressed="${(state.cgame || 'all') === id}" ${(state.cgame || 'all') === id ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${txt}</button>`;
+  const gpress = (id, txt) => `<button class="btn" data-cgame="${id}" aria-pressed="${(state.cgame || 'all') === id}" ${(state.cgame || 'all') === id ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${id === 'all' ? '' : icon(id, 18) + ' '}${txt}</button>`;
   const gfilter = `<div class="btns csgames" role="group" aria-label="Filtrar por jogo">${gpress('all', 'TODOS')}${slideGames().map((id) => gpress(id, esc((GAMES.find((x) => x.id === id)?.name ?? id).toUpperCase()))).join('')}</div>`;
   const chips = vis.map((k) => { const s = SLIDES[k]; return `<button class="btn" data-csi="${k}" aria-pressed="${k === i}" ${k === i ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${esc(s.name)}</button>`; }).join('');
   const fmts = sl.period ? `<div class="btns csfmts" role="group" aria-label="Formato do post">${Object.entries(FORMATS_PERIOD).map(([id, f]) => `<button class="btn" data-cfmt="${id}" aria-pressed="${curFmt() === id}" ${curFmt() === id ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${esc(f.name)}</button>`).join('')}</div>` : '';
