@@ -316,3 +316,4 @@ h2,.hd h2{font-size:20px}h2.grp{font-size:14px;font-weight:600;letter-spacing:.0
 .top{transition:transform .25s ease}.top.hide{transform:translateY(-100%)}
 @media(prefers-reduced-motion:reduce){.top{transition:none}}
 .hd .tipbtn,.hd2 .tipbtn{margin-right:auto}
+.img.avatar,img.avatar{object-fit:cover;background:var(--card)}

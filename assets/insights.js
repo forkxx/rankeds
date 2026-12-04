@@ -13,6 +13,10 @@ const gameOf = (id) => GAMES.find((g) => g.id === id);
 const icon = (id, size = 20) => state.display?.icons?.[id]
   ? `<img src="${esc(state.display.icons[id])}" width="${size}" height="${size}" alt="" style="flex:none;object-fit:contain">`
   : iconSvg(id, size);
+const WC3_RACES = { '1v1_random': 'random', '1v1_human': 'human', '1v1_orc': 'orc', '1v1_nightelf': 'nightelf', '1v1_undead': 'undead' };
+const modeIcon = (gid, mid, size = 26) => (gid === 'wc3' && WC3_RACES[mid]
+  ? `<img src="assets/icons/wc3-${WC3_RACES[mid]}.png" width="${size}" height="${size}" alt="" style="flex:none;object-fit:contain">`
+  : icon(gid, size));
 const iconSvg = (id, size = 20) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="${gameOf(id)?.color ?? '#9AA4B2'}" aria-hidden="true" style="flex:none">${ICONS[id] ?? ''}</svg>`;
 const matchesOf = (id) => state.data[id]?.matches || [];
 const cap = (s) => String(s ?? '').replace(/(^|\s)\S/g, (c) => c.toUpperCase());
@@ -508,7 +512,7 @@ function homeIdentity() {
   const per = HPERIODS.map((d) => `<button class="btn" data-hp="${d}" aria-pressed="${state.hperiod === d}" ${on(state.hperiod === d)}>${d} dias</button>`).join('');
   const srt = HSORTS.map(([id, l]) => `<button class="btn" data-hs="${id}" aria-pressed="${state.hsort === id}" ${on(state.hsort === id)}>${l}</button>`).join('');
   const pop = state.adj ? `<div class="adjpop" role="dialog" aria-label="Ajustar"><div class="adjg"><span class="l">Período</span><div class="btns">${per}</div></div><div class="adjg"><span class="l">Ordem</span><div class="btns">${srt}</div></div><div class="adjg"><span class="l">Jogos visíveis</span><div class="btns">${chips}</div></div></div>` : '';
-  return `<section class="idrow"><div class="idl"><span class="avatar" aria-hidden="true">F</span><b class="handle">FORKXX</b></div><div class="adjwrap"><button class="ibtn" data-adj="1" title="Ajustar" aria-label="Ajustar" aria-expanded="${!!state.adj}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>${pop}</div></section>`;
+  return `<section class="idrow"><div class="idl">${state.display?.avatar ? `<img class="avatar" src="${esc(state.display.avatar)}" alt="">` : '<span class="avatar" aria-hidden="true">F</span>'}<b class="handle">FORKXX</b></div><div class="adjwrap"><button class="ibtn" data-adj="1" title="Ajustar" aria-label="Ajustar" aria-expanded="${!!state.adj}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>${pop}</div></section>`;
 }
 function trendPill(dl, rating) {
   if (!dl) return '';
@@ -539,7 +543,7 @@ function scoreRow(it, extra) {
   }
   const key = g.id + ':' + m.id, open = state.hdet.includes(key);
   const det = open ? `<div class="sdet"><div class="sm">Pico<b>${pk != null ? nf.format(pk) : '—'}</b><small>${dist > 0 ? '−' + nf.format(dist) + ' do pico' : 'no pico'}</small></div><div class="sm">Winrate<b>${wr}</b></div><div class="sm">Forma<b>${formDots(g.id, m.id)}</b></div>${rng ? `<div class="sm">Faixa ${days} dias${rng}</div>` : ''}${trendPill(dl, m.rating)}</div>` : '';
-  return `<div class="srow2${extra ? ' extra' : ''}"><a class="sg" href="#/${g.id}/${m.id}"><i class="gd" style="background:${g.color}"></i><div><b>${esc(m.label)}</b><small>${esc(g.name)}${m.stale ? ' · temporada anterior' : ''}</small></div></a>
+  return `<div class="srow2${extra ? ' extra' : ''}"><a class="sg" href="#/${g.id}/${m.id}">${modeIcon(g.id, m.id, 30)}<div><b>${esc(m.label)}</b><small>${esc(g.name)}${m.stale ? ' · temporada anterior' : ''}</small></div></a>
     <div class="num sr" data-count="${m.rating}">${nf.format(m.rating)}</div>
     <div class="dl ${dv.cls}">${dv.txt} <span>${dv.sub}</span></div>
     <div class="sk2">${spk}</div>
@@ -551,7 +555,7 @@ function homeScore() {
   if (sort === 'default') {
     for (const g of shownGames()) {
       const d = state.data[g.id], cur = d?.current;
-      if (!cur) { out.push(`<div class="srow2 off"><div class="sg"><i class="gd" style="background:${g.color}"></i><div><b>${esc(g.name)}</b><small>Sem dados ainda</small></div></div></div>`); continue; }
+      if (!cur) { out.push(`<div class="srow2 off"><div class="sg">${icon(g.id, 30)}<div><b>${esc(g.name)}</b><small>Sem dados ainda</small></div></div></div>`); continue; }
       const feat = featuredModes(cur), rest = cur.modes.filter((m) => !feat.includes(m));
       out.push(...feat.map((m) => scoreRow(scoreItem(g, d, m), false)));
       if (rest.length) {
