@@ -7,7 +7,7 @@ const GAMES = [
 ];
 const DAY = 86400000;
 const $app = document.getElementById('app');
-const state = { meta: null, data: {}, range: 30, mode: null, hrange: 90, goals: [], display: null, afilter: 'all', tlAll: false, irange: 90, hhide: [], hperiod: 30, hsort: 'default', hopen: [], cslide: 0, mf: { game: 'all', mode: 'all', result: 'all', q: '', page: 1 }, notes: [] };
+const state = { meta: null, data: {}, range: 30, mode: null, hrange: 90, goals: [], display: null, afilter: 'all', tlAll: false, irange: 90, hhide: [], hdet: [], adj: false, hperiod: 30, hsort: 'default', hopen: [], cslide: 0, mf: { game: 'all', mode: 'all', result: 'all', q: '', page: 1 }, notes: [] };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = new Intl.NumberFormat('pt-BR');
@@ -78,6 +78,7 @@ function setBadge() {
   const any = Object.values(state.meta?.games || {});
   b.className = 'badge ' + (!g ? '' : any.some((x) => !x.ok) ? 'warn' : 'ok');
   t.textContent = g ? `Atualizado ${ago(g)}` : 'Aguardando primeira coleta';
+  b.title = t.textContent; b.setAttribute('aria-label', t.textContent);
   const ss = document.getElementById('srcstatus');
   if (ss) ss.innerHTML = GAMES.map((x) => { const st = status(x.id), f = state.meta?.games?.[x.id]?.fetchedAt; return `<span class="src" title="Fonte: ${esc(x.source)}"><i class="sd ${st.cls}"></i>${esc(x.name)} <small>${f ? ago(f) : 'sem coleta'}</small></span>`; }).join('');
 }
@@ -145,9 +146,8 @@ function combined() {
 
 function home() {
   $app.innerHTML = `
-    <section><h1>Minha evolução competitiva</h1><p class="lead">Todos os jogos ranqueados num só lugar, com histórico coletado automaticamente.</p></section>
+    ${homeIdentity()}
     ${peakBanner()}
-    ${homeControls()}
     <section class="hscore">${homeScore()}<aside class="hside">${homeToday()}${weekly()}</aside></section>
     ${homeGoals()}
     <section class="hlrow">${homeHighlight()}${homeWeekGame()}</section>
@@ -232,7 +232,7 @@ function detail(id) {
     </section>
     ${typeof compareChart === 'function' ? compareChart(id) : ''}
     <section class="bento"><div class="b8"><div class="panel" style="height:100%"><div class="hd"><h2>Evolução do rating</h2>
-      <div class="btns"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://github.com/forkxx/rankeds/edit/main/config/notes.json" target="_blank" rel="noopener">+ Anotação</a>${ranges.map(([v, l]) => `<button class="btn" data-range="${v}" aria-pressed="${state.range === v}" ${state.range === v ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${l}</button>`).join('')}</div></div>
+      <div class="btns"><a class="ibtn" href="https://github.com/forkxx/rankeds/edit/main/config/notes.json" target="_blank" rel="noopener" title="Anotação" aria-label="Anotação"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>${ranges.map(([v, l]) => `<button class="btn" data-range="${v}" aria-pressed="${state.range === v}" ${state.range === v ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${l}</button>`).join('')}</div></div>
       ${chart(pts, g.color, proj, (state.notes || []).filter((n) => !n.game || n.game === id))}
       <span class="note">${all.length < 2 ? 'Histórico começou agora: o gráfico se completa a cada coleta.' : `${all.length} dias com dados desde ${shortDate(all[0].t)}.`}${proj?.pts?.length ? ` Linha tracejada: projeção mantendo o ritmo dos últimos 30 dias (${proj.perDay30 >= 0 ? '+' : '−'}${Math.abs(proj.perDay30)} a cada 30 dias).` : ''}</span></div></div>
     <div class="b4"><div class="tiles grid2">
@@ -248,7 +248,7 @@ function detail(id) {
     ${yoy(all, g.color)}
     <section style="display:flex;flex-direction:column;gap:14px"><h2>Partidas recentes</h2>
       ${matchTable(id, mode, recent)}
-      <a class="note" href="#/partidas/${id}/${mode.id}" style="color:var(--text);text-decoration:underline">Ver todas as partidas deste modo →</a>
+      <a class="ibtn" href="#/partidas/${id}/${mode.id}" title="Ver todas as partidas deste modo" aria-label="Ver todas as partidas deste modo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg></a>
       <div class="cf" style="border:0;padding:0"><span>Fonte: ${esc(g.source || g.name)} · coletado ${ago(cur.fetchedAt)}</span>${cur.player?.profileUrl ? `<a href="${esc(cur.player.profileUrl)}" rel="noopener" style="color:var(--text);text-decoration:underline">Abrir perfil</a>` : ''}</div></section>`;
 }
 
@@ -320,8 +320,8 @@ function goalsPage() {
   const next = evals.filter((e) => e.deadline && e.status !== 'done' && e.daysLeft >= 0).map((e) => e.daysLeft).sort((a, b) => a - b)[0];
   const sample = '{ "game": "chess", "mode": "rapid", "type": "rating",\n  "target": 800, "deadline": "2027-03-31", "createdAt": "2026-11-24" }';
   $app.innerHTML = `
-    <section class="ghd"><div><h1>Metas</h1><p class="lead">Onde você quer chegar em cada jogo, quanto já andou e se o ritmo atual dá conta do prazo.</p></div>
-      <a class="cta" href="https://github.com/forkxx/rankeds/edit/main/config/goals.json" target="_blank" rel="noopener">+ Nova meta</a></section>
+    <section class="ghd"><span class="note">Onde você quer chegar em cada jogo, quanto já andou e se o ritmo atual dá conta do prazo.</span>
+      <a class="ibtn" href="https://github.com/forkxx/rankeds/edit/main/config/goals.json" target="_blank" rel="noopener" title="Nova meta" aria-label="Nova meta"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a></section>
     <section class="tiles">
       <div class="tile"><span class="l">Metas ativas</span><span class="num">${active}</span></div>
       <div class="tile"><span class="l">Atingidas</span><span class="num blue">✓ ${done}</span></div>
@@ -338,7 +338,7 @@ function goalsPage() {
 
 function renderGameBar(route) {
   const gb = document.getElementById('gamebar'); if (!gb || typeof icon !== 'function') return;
-  gb.innerHTML = GAMES.map((g) => `<a class="gchip${route === g.id ? ' on' : ''}" href="#/${g.id}" style="--gc:${g.color}"${route === g.id ? ' aria-current="page"' : ''}>${icon(g.id, 18)}<span>${esc(g.name)}</span></a>`).join('');
+  gb.innerHTML = `<a class="gchip${route === 'home' ? ' on' : ''}" href="#/"${route === 'home' ? ' aria-current="page"' : ''}><span>Todos</span></a>` + GAMES.map((g) => `<a class="gchip${route === g.id ? ' on' : ''}" href="#/${g.id}" style="--gc:${g.color}"${route === g.id ? ' aria-current="page"' : ''}>${icon(g.id, 18)}<span>${esc(g.name)}</span></a>`).join('');
 }
 
 function render() {
@@ -353,6 +353,7 @@ function render() {
   renderGameBar(route);
   if (route === 'partidas') matchesPage(); else if (route === 'metas') goalsPage(); else if (route === 'analises') analysisPage(); else if (route === 'cartao') cardPage(); else if (m) detail(m[1]); else home();
   if (typeof afterRender === 'function') afterRender(route, prevKey);
+  if (typeof tipify === 'function') tipify();
 }
 
 $app.addEventListener('click', (e) => {

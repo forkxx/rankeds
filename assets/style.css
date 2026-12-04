@@ -219,11 +219,7 @@ a.card.gc:hover{border-color:var(--gc);box-shadow:0 0 30px -6px color-mix(in srg
 .mfpg{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
 .mfpg .btn{min-height:36px;min-width:36px;padding:0 10px;font-size:13px}.mfpg .btn:disabled{opacity:.4;cursor:default}
 @media(max-width:700px){
-  .mainnav{order:3;flex:0 0 100%;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;margin:0 -4px;padding:0 4px}
-  .mainnav::-webkit-scrollbar{display:none}
-  .mainnav a{padding:6px 0;border-bottom:2px solid transparent}
-  .mainnav a[aria-current="page"]{border-bottom-color:var(--text)}
-  .top{gap:8px 16px}
+  .mainnav{display:none}
   .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(14,17,22,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .bottomnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--muted);font:500 11px Inter,sans-serif;text-decoration:none}
   .bottomnav a[aria-current="page"]{color:var(--text);font-weight:700}
@@ -261,3 +257,61 @@ a.card.gc:hover{border-color:var(--gc);box-shadow:0 0 30px -6px color-mix(in srg
 .foot-install[hidden]{display:none}
 .foot-hint{margin:0;font-size:13px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
 .foot-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* ===== Limpeza: menos texto, menos cor, mais ar ===== */
+:root{--gap:36px;--fs-num:40px;--fs-txt:15px;--fs-lbl:12px}
+body{font-size:var(--fs-txt)}
+.wrap{gap:var(--gap)}#app{gap:var(--gap)}
+small,.note,.l,.pk,.srow2 small,.sm,.cf,.csinfo span{font-size:var(--fs-lbl)}
+b,h2{font-weight:600}.num.big,.srow2 .sr,.hl-n .num,.ng-n .num,.wg .ng-n .num,.tile .num,.today .tile .num{font-size:var(--fs-num);font-weight:600}
+h2,.hd h2{font-size:20px}h2.grp{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-family:Inter,sans-serif;margin-bottom:12px}
+/* 10: cor do jogo só num pontinho */
+.gd{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.card.gc,.hero.gc,.hl,.ng,.wg,a.card.gc:hover,.srow2.gc:hover{border-color:var(--line);box-shadow:none;transform:none}
+.hero.gc,.hl,.ng,.wg{background:var(--card)}
+.hero.gc,.hl,.ng,.wg,.card.gc{border:1px solid var(--line)}
+.pk,.ng .pk,.wg .pk{color:var(--muted)}
+.pill{background:none;border:0;padding:0;color:var(--muted)}
+.gchip,.gchip:hover,.gchip.on{border-color:var(--line);background:var(--card)}
+.gchip.on{border-color:var(--text);color:var(--text)}
+/* 4: selo só com bolinha */
+.badge{padding:10px;background:transparent;border:0;cursor:pointer;color:var(--muted);font:500 12px Inter,sans-serif;position:relative}
+.badge .dot{width:10px;height:10px}
+.badge #badge-text{display:none;position:absolute;right:0;top:100%;margin-top:6px;white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--text);z-index:40}
+.badge:hover #badge-text,.badge.open #badge-text,.badge:focus-visible #badge-text{display:block}
+/* 3: identidade + 2: Ajustar */
+.idrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.idl{display:flex;align-items:center;gap:12px}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--text);color:var(--bg);display:grid;place-items:center;font:700 18px "Barlow Condensed",Inter,sans-serif}
+.handle{font:700 24px "Barlow Condensed",Inter,sans-serif;letter-spacing:.08em}
+.adjwrap{position:relative}
+.ibtn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;text-decoration:none;padding:0;font-size:14px}
+.ibtn:hover{background:#232A33}.ibtn:disabled{opacity:.4;cursor:default}
+.adjpop{position:absolute;right:0;top:calc(100% + 8px);z-index:35;width:min(420px,calc(100vw - 48px));display:flex;flex-direction:column;gap:16px;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.adjg{display:flex;flex-direction:column;gap:8px}.adjg .btns{display:flex;flex-wrap:wrap;gap:8px}
+.adjpop .btn{min-height:38px;padding:0 14px;font-size:13px;display:inline-flex;align-items:center;gap:8px}.adjpop .btn.dim{opacity:.55}
+/* 7: linhas enxutas */
+.scorep .srow2{display:grid;grid-template-columns:minmax(150px,1.4fr) .8fr 1.2fr 140px 44px;gap:12px;align-items:center;padding:16px 22px;border-top:1px solid var(--line)}
+.scorep .srow2:first-child{border-top:0}
+.scorep .srow2 .sg{display:flex;align-items:center;gap:12px;color:inherit}.scorep .srow2 .sg b{display:block;font-size:var(--fs-txt)}
+.scorep .dl>span{display:none}
+.scorep .srow2 .sx{width:36px;height:36px;border-radius:10px;border:0;background:transparent;color:var(--muted)}
+.sdet{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding:12px 0 4px}
+.sdet .sm b{display:block;font-size:var(--fs-txt);color:var(--text)}.sdet .rng{max-width:170px}
+.scorewrap{display:flex;flex-direction:column}
+@media(max-width:1000px){.scorep .srow2{grid-template-columns:1fr 1fr 44px;row-gap:8px}.scorep .srow2 .sk2{display:none}.scorep .srow2 .dl{grid-column:1/3}}
+/* 6: dicas */
+.tipbtn{display:inline-grid;place-items:center;width:22px;height:22px;margin-left:10px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:var(--muted);font:600 12px Inter,sans-serif;cursor:pointer;padding:0;vertical-align:middle}
+.tipbtn:hover{color:var(--text);border-color:var(--text)}
+.tipbubble{position:fixed;z-index:60;max-width:min(340px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;color:var(--muted);box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.tipbubble hr{border:0;border-top:1px solid var(--line);margin:8px 0}.tipbubble b{color:var(--text)}
+.refresh{display:flex;align-items:center;gap:8px}
+.ghd{align-items:center}
+/* 5: rodapé enxuto */
+.foot-act{display:inline-flex;gap:8px}
+.foot-install,.foot-i{width:40px;min-height:40px;padding:0;justify-content:center;display:inline-flex;align-items:center}
+.foot-meta[hidden]{display:none}
+/* 18: cabeçalho some ao rolar */
+.top{transition:transform .25s ease}.top.hide{transform:translateY(-100%)}
+@media(prefers-reduced-motion:reduce){.top{transition:none}}
+.hd .tipbtn,.hd2 .tipbtn{margin-right:auto}

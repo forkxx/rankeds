@@ -348,8 +348,7 @@ function indexPanel() {
 
 // ---- Página Análises ----
 function analysisPage() {
-  $app.innerHTML = `<section><h1>Análises</h1><p class="lead">Padrões da sua atividade e do seu desempenho em todos os jogos.</p></section>
-    ${calendar()}
+  $app.innerHTML = `    ${calendar()}
     ${sessions()}
     ${indexPanel()}
     ${streaks()}
@@ -485,8 +484,10 @@ function savePrefs() {
 }
 const shownGames = () => GAMES.filter((g) => !state.hhide.includes(g.id));
 function homeClick(e) {
-  const f = e.target.closest('button[data-hf]'), p = e.target.closest('button[data-hp]'), s = e.target.closest('button[data-hs]'), x = e.target.closest('button[data-hexp]');
-  if (!f && !p && !s && !x) return false;
+  const f = e.target.closest('button[data-hf]'), p = e.target.closest('button[data-hp]'), s = e.target.closest('button[data-hs]'), x = e.target.closest('button[data-hexp]'), a = e.target.closest('button[data-adj]'), d = e.target.closest('button[data-hdet]');
+  if (!f && !p && !s && !x && !a && !d) return false;
+  if (a) { state.adj = !state.adj; render(); return true; }
+  if (d) { const k = d.dataset.hdet; state.hdet = state.hdet.includes(k) ? state.hdet.filter((z) => z !== k) : [...state.hdet, k]; render(); return true; }
   if (f) {
     const id = f.dataset.hf;
     if (id === 'all') state.hhide = [];
@@ -500,13 +501,14 @@ function homeClick(e) {
   render();
   return true;
 }
-function homeControls() {
-  const on = (v) => (v ? 'style="background:#232A33;border-color:#3A4452"' : 'style="opacity:.55"');
+function homeIdentity() {
+  const on = (v) => (v ? 'style="background:#232A33;border-color:#3A4452"' : '');
   const chips = `<button class="btn" data-hf="all" aria-pressed="${!state.hhide.length}" ${on(!state.hhide.length)}>Todos</button>`
-    + GAMES.map((g) => { const v = !state.hhide.includes(g.id); return `<button class="btn" data-hf="${g.id}" aria-pressed="${v}" ${on(v)}>${icon(g.id, 18)} ${esc(g.name)}</button>`; }).join('');
-  const per = HPERIODS.map((d) => `<button class="btn" data-hp="${d}" aria-pressed="${state.hperiod === d}" ${state.hperiod === d ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${d} dias</button>`).join('');
-  const srt = HSORTS.map(([id, l]) => `<button class="btn" data-hs="${id}" aria-pressed="${state.hsort === id}" ${state.hsort === id ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${l}</button>`).join('');
-  return `<section class="hctl"><div class="btns" role="group" aria-label="Filtrar jogos">${chips}</div><div class="hctl-r"><div class="btns" role="group" aria-label="Período">${per}</div><div class="btns" role="group" aria-label="Ordenar">${srt}</div></div></section>`;
+    + GAMES.map((g) => { const v = !state.hhide.includes(g.id); return `<button class="btn${v ? '' : ' dim'}" data-hf="${g.id}" aria-pressed="${v}" ${on(v)}><i class="gd" style="background:${g.color}"></i>${esc(g.name)}</button>`; }).join('');
+  const per = HPERIODS.map((d) => `<button class="btn" data-hp="${d}" aria-pressed="${state.hperiod === d}" ${on(state.hperiod === d)}>${d} dias</button>`).join('');
+  const srt = HSORTS.map(([id, l]) => `<button class="btn" data-hs="${id}" aria-pressed="${state.hsort === id}" ${on(state.hsort === id)}>${l}</button>`).join('');
+  const pop = state.adj ? `<div class="adjpop" role="dialog" aria-label="Ajustar"><div class="adjg"><span class="l">Período</span><div class="btns">${per}</div></div><div class="adjg"><span class="l">Ordem</span><div class="btns">${srt}</div></div><div class="adjg"><span class="l">Jogos visíveis</span><div class="btns">${chips}</div></div></div>` : '';
+  return `<section class="idrow"><div class="idl"><span class="avatar" aria-hidden="true">F</span><b class="handle">FORKXX</b></div><div class="adjwrap"><button class="ibtn" data-adj="1" title="Ajustar" aria-label="Ajustar" aria-expanded="${!!state.adj}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button>${pop}</div></section>`;
 }
 function trendPill(dl, rating) {
   if (!dl) return '';
@@ -535,13 +537,13 @@ function scoreRow(it, extra) {
     spk = `<svg viewBox="0 0 130 36" width="130" height="36" aria-hidden="true"><polyline points="${win.map((x, k) => `${((k * 130) / (win.length - 1)).toFixed(1)},${(32 - ((x.v - mn) / (mx - mn || 1)) * 28).toFixed(1)}`).join(' ')}" fill="none" stroke="${g.color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     rng = `<div class="rng" title="Mínimo ${nf.format(mn)} · máximo ${nf.format(mx)} em ${days} dias"><span class="rb"><i style="left:${(((m.rating - mn) / (mx - mn || 1)) * 100).toFixed(0)}%;background:${g.color}"></i></span><small>${nf.format(mn)}</small><small>${nf.format(mx)}</small></div>`;
   }
-  return `<a class="srow2 gc${extra ? ' extra' : ''}" href="#/${g.id}/${m.id}" style="--gc:${g.color}"><div class="sg">${icon(g.id, extra ? 22 : 30)}<div><b>${esc(m.label)}</b><small>${esc(g.name)}${m.stale ? ' · temporada anterior' : ''}</small></div></div>
+  const key = g.id + ':' + m.id, open = state.hdet.includes(key);
+  const det = open ? `<div class="sdet"><div class="sm">Pico<b>${pk != null ? nf.format(pk) : '—'}</b><small>${dist > 0 ? '−' + nf.format(dist) + ' do pico' : 'no pico'}</small></div><div class="sm">Winrate<b>${wr}</b></div><div class="sm">Forma<b>${formDots(g.id, m.id)}</b></div>${rng ? `<div class="sm">Faixa ${days} dias${rng}</div>` : ''}${trendPill(dl, m.rating)}</div>` : '';
+  return `<div class="srow2${extra ? ' extra' : ''}"><a class="sg" href="#/${g.id}/${m.id}"><i class="gd" style="background:${g.color}"></i><div><b>${esc(m.label)}</b><small>${esc(g.name)}${m.stale ? ' · temporada anterior' : ''}</small></div></a>
     <div class="num sr" data-count="${m.rating}">${nf.format(m.rating)}</div>
-    <div><div class="dl ${dv.cls}">${dv.txt} <span>${dv.sub}</span></div>${trendPill(dl, m.rating)}${rng}</div>
+    <div class="dl ${dv.cls}">${dv.txt} <span>${dv.sub}</span></div>
     <div class="sk2">${spk}</div>
-    <div class="fm">${formDots(g.id, m.id)}</div>
-    <div class="sm">Winrate<b>${wr}</b></div>
-    <div class="sm">Do pico<b>${dist > 0 ? '−' + nf.format(dist) : 'no pico'}</b></div></a>`;
+    <button class="ibtn sx" data-hdet="${key}" aria-expanded="${open}" title="${open ? 'Menos detalhes' : 'Mais detalhes'}" aria-label="${open ? 'Menos detalhes' : 'Mais detalhes'}">${open ? '▴' : '▾'}</button>${det}</div>`;
 }
 function homeScore() {
   const sort = state.hsort;
@@ -549,7 +551,7 @@ function homeScore() {
   if (sort === 'default') {
     for (const g of shownGames()) {
       const d = state.data[g.id], cur = d?.current;
-      if (!cur) { out.push(`<div class="srow2 off"><div class="sg">${icon(g.id, 30)}<div><b>${esc(g.name)}</b><small>Sem dados ainda</small></div></div></div>`); continue; }
+      if (!cur) { out.push(`<div class="srow2 off"><div class="sg"><i class="gd" style="background:${g.color}"></i><div><b>${esc(g.name)}</b><small>Sem dados ainda</small></div></div></div>`); continue; }
       const feat = featuredModes(cur), rest = cur.modes.filter((m) => !feat.includes(m));
       out.push(...feat.map((m) => scoreRow(scoreItem(g, d, m), false)));
       if (rest.length) {
@@ -565,7 +567,7 @@ function homeScore() {
     items.sort((a, b) => key(b) - key(a));
     out = items.map((x) => scoreRow(x, false));
   }
-  return `<div class="panel scorep"><div class="shead"><span>Jogo · modo</span><span>Rating</span><span>${state.hperiod} dias</span><span>Tendência</span><span>Forma</span><span></span><span></span></div>${out.join('')}</div>`;
+  return `<section class="scorewrap"><h2 class="grp">Últimos ${state.hperiod} dias</h2><div class="panel scorep">${out.join('')}</div></section>`;
 }
 function homeToday() {
   const k = dayKey(new Date().toISOString());
@@ -600,7 +602,7 @@ function homeWeekGame() {
   return `<a class="wg gc" href="#/${best.g.id}" style="--gc:${best.g.color}"><span class="pk">JOGO DA SEMANA</span><div class="ng-t">${icon(best.g.id, 30)}<b>${esc(best.g.name)}</b></div><div class="ng-n"><span class="num">+${nf.format(best.pc)}</span><span>pontos em 7 dias</span></div><small>${wr}</small></a>`;
 }
 function homeRefresh() {
-  return `<section class="refresh"><a class="cta" href="https://github.com/forkxx/rankeds/actions/workflows/collect.yml" target="_blank" rel="noopener">↻ Atualizar agora</a><span class="note">Abre o GitHub Actions: clique em “Run workflow” para coletar na hora (é preciso estar logado no GitHub). O site atualiza 1 a 2 minutos depois. Sem isso, a coleta roda sozinha a cada 3 horas.</span></section>`;
+  return `<section class="refresh"><a class="ibtn" href="https://github.com/forkxx/rankeds/actions/workflows/collect.yml" target="_blank" rel="noopener" title="Atualizar agora" aria-label="Atualizar agora"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg></a><span class="note">Abre o GitHub Actions: clique em “Run workflow” para coletar na hora (é preciso estar logado no GitHub). O site atualiza 1 a 2 minutos depois. Sem isso, a coleta roda sozinha a cada 3 horas.</span></section>`;
 }
 function homeGoals() {
   const ev = (state.goals || []).map(evalGoal).filter((e) => e.status !== 'nodata' && !state.hhide.includes(e.g.id));

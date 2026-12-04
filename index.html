@@ -32,18 +32,21 @@
       <span>RANKEDS</span>
     </a>
     <nav class="mainnav" aria-label="Principal"><a href="#/" data-nav="home">Principal</a><a href="#/partidas" data-nav="partidas">Partidas</a><a href="#/metas" data-nav="metas">Metas</a><a href="#/analises" data-nav="analises">Análises</a><a href="#/cartao" data-nav="cartao">Cartão</a></nav>
-    <div class="badge" id="badge"><span class="dot"></span><span id="badge-text">Carregando…</span></div>
+    <button type="button" class="badge" id="badge" aria-label="Estado da coleta"><span class="dot"></span><span id="badge-text">Carregando…</span></button>
   </header>
   <nav class="gamebar" id="gamebar" aria-label="Jogos"></nav>
   <main id="app" aria-live="polite" aria-busy="true"><div class="skel" aria-hidden="true"><div class="sk" style="height:56px;width:min(420px,70%)"></div><div class="sk" style="height:96px"></div><div class="skgrid"><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div><div class="sk sk-card"></div></div></div></main>
   <footer class="foot">
     <div class="foot-top">
       <span class="foot-brand"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#E6EAF0"/><path d="M8 22 L13 15 L18 19 L24 9" fill="none" stroke="#0E1116" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>RANKEDS</span>
-      <button type="button" class="btn foot-install" id="install-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instalar como aplicativo</button>
+      <span class="foot-act">
+        <button type="button" class="btn foot-install" id="install-btn" title="Instalar como aplicativo" aria-label="Instalar como aplicativo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button>
+        <button type="button" class="btn foot-i" id="foot-i" title="Fontes e coleta" aria-label="Fontes e coleta" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+      </span>
     </div>
     <p class="foot-hint" id="install-hint" hidden></p>
-    <div class="foot-meta">
-      <span>Rankeds · GitHub Pages · coleta automática por GitHub Actions</span>
+    <div class="foot-meta" id="foot-info" hidden>
+      <span>Coleta automática a cada 3 horas por GitHub Actions.</span>
       <span id="srcstatus" class="srcs">Fontes: Chess.com PubAPI, Worlds Edge, W3Champions, aomstats.io</span>
     </div>
   </footer>
@@ -61,5 +64,6 @@
 <script src="assets/matches.js"></script>
 <script src="assets/compare.js"></script>
 <script src="assets/pwa.js"></script>
+<script src="assets/clean.js"></script>
 </body>
 </html>

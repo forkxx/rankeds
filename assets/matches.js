@@ -52,8 +52,7 @@ function matchesPage() {
     const modes = [...new Set(matchesOf(f.game).map((m) => m.mode))];
     sel = `<select id="mf-mode" aria-label="Modo">${[`<option value="all">Todos os modos</option>`, ...modes.map((id) => `<option value="${esc(id)}" ${f.mode === id ? 'selected' : ''}>${esc(mfModeLabel(f.game, id))}</option>`)].join('')}</select>`;
   }
-  $app.innerHTML = `<section><h1>Partidas</h1><p class="lead">Todas as partidas coletadas, com filtros por jogo, modo e resultado, e busca por mapa ou oponente.</p></section>
-    <section class="mfilters"><div class="btns" role="group" aria-label="Jogo">${gchips}</div>
+  $app.innerHTML = `    <section class="mfilters"><div class="btns" role="group" aria-label="Jogo">${gchips}</div>
       <div class="mfrow">${sel}<div class="btns" role="group" aria-label="Resultado">${rchips}</div><input id="mf-q" type="search" placeholder="Buscar mapa ou oponente" value="${esc(f.q)}" aria-label="Buscar mapa ou oponente"></div></section>
     <section id="mlist" style="display:flex;flex-direction:column;gap:14px">${mfList()}</section>`;
 }
