@@ -337,6 +337,7 @@ function goalsPage() {
 
 function renderGameBar(route) {
   const gb = document.getElementById('gamebar'); if (!gb || typeof icon !== 'function') return;
+  gb.hidden = route === 'cartao' || route === 'partidas';
   gb.innerHTML = `<a class="gchip${route === 'home' ? ' on' : ''}" href="#/"${route === 'home' ? ' aria-current="page"' : ''}><span>Todos</span></a>` + GAMES.map((g) => `<a class="gchip${route === g.id ? ' on' : ''}" href="#/${g.id}" style="--gc:${g.color}"${route === g.id ? ' aria-current="page"' : ''}>${icon(g.id, 18)}<span>${esc(g.name)}</span></a>`).join('');
 }
 
