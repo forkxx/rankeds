@@ -269,7 +269,21 @@ const slideDims = (sl) => (sl.period ? FORMATS_PERIOD[curFmt()] : sl);
 function slideSvg(sl, rows) { try { return sl.period ? sl.build(rows, curFmt()) : rows.length ? sl.build(rows) : ''; } catch (e) { return ''; } }
 // Filtro por jogo: TODOS mostra tudo; cada jogo com formatos próprios ganha um botão.
 const slideGames = () => [...new Set(SLIDES.map((s) => s.game).filter(Boolean))];
-const visibleSlides = () => SLIDES.map((s, k) => k).filter((k) => !state.cgame || state.cgame === 'all' || SLIDES[k].game === state.cgame);
+const slideTab = (sl) => (sl.period ? 'periodo' : sl.game ? 'jogo' : 'perfil');
+const CTABS = [['perfil', 'Perfil'], ['periodo', 'Período'], ['jogo', 'Jogo']];
+const gameOk = (sl) => !state.cgame || state.cgame === 'all' || sl.game === state.cgame;
+const tabCount = (t) => SLIDES.filter((sl) => slideTab(sl) === t && gameOk(sl)).length;
+function curTab() {
+  if (!tabCount(state.ctab || 'perfil')) state.ctab = (CTABS.find(([t]) => tabCount(t)) || ['perfil'])[0];
+  return state.ctab || 'perfil';
+}
+const visibleSlides = () => { const t = curTab(); return SLIDES.map((s, k) => k).filter((k) => slideTab(SLIDES[k]) === t && gameOk(SLIDES[k])); };
+const PSHORT = { 'wc3-24h': '24h', 'wc3-7d': '7d', 'wc3-30d': '30d' };
+const FIC = { horizontal: [26, 15], feed: [19, 19], stories: [14, 25] };
+function thumbSvg(sl, k, rows) {
+  const v = slideSvg(sl, rows); if (!v) return '<span class="empty">—</span>';
+  return v.replace(' id="sharecard"', '').replace(/id="([^"]+)"/g, `id="t${k}-$1"`).replace(/url\(#([^)]+)\)/g, `url(#t${k}-$1)`).replace(/href="#([^"]+)"/g, `href="#t${k}-$1"`);
+}
 function curSlide() {
   const vis = visibleSlides();
   if (!vis.includes(state.cslide)) state.cslide = vis[0] ?? 0;
@@ -282,26 +296,30 @@ function moveSlide(dir) {
 
 function cardPage() {
   const rows = cardRows();
-  const vis = visibleSlides(), i = curSlide(), sl = SLIDES[i], dim = slideDims(sl);
+  const vis = visibleSlides(), i = curSlide(), sl = SLIDES[i], dim = slideDims(sl), tab = curTab();
   const svg = slideSvg(sl, rows);
   const portrait = dim.h > dim.w;
   const view = svg
     ? `<div class="csview${portrait ? ' port' : ''}" style="--ar:${dim.w}/${dim.h}">${svg}</div>`
     : `<div class="csview"><div class="empty">${rows.length ? 'Este formato precisa de dados que ainda não foram coletados.' : 'Ainda não há dados para montar o cartão.'}</div></div>`;
-  const gpress = (id, txt) => `<button class="btn" data-cgame="${id}" aria-pressed="${(state.cgame || 'all') === id}" ${(state.cgame || 'all') === id ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${id === 'all' ? '' : icon(id, 18) + ' '}${txt}</button>`;
-  const gfilter = `<div class="btns csgames" role="group" aria-label="Filtrar por jogo">${gpress('all', 'TODOS')}${slideGames().map((id) => gpress(id, esc((GAMES.find((x) => x.id === id)?.name ?? id).toUpperCase()))).join('')}</div>`;
-  const chips = vis.map((k) => { const s = SLIDES[k]; return `<button class="btn" data-csi="${k}" aria-pressed="${k === i}" ${k === i ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${esc(s.name)}</button>`; }).join('');
-  const fmts = sl.period ? `<div class="btns csfmts" role="group" aria-label="Formato do post">${Object.entries(FORMATS_PERIOD).map(([id, f]) => `<button class="btn" data-cfmt="${id}" aria-pressed="${curFmt() === id}" ${curFmt() === id ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${esc(f.name)}</button>`).join('')}</div>` : '';
-  const cap = '';
-  $app.innerHTML = `<section class="ghd"><span class="note">Escolha um formato, teste os diferentes visuais e baixe o PNG pronto para postar.</span>
-      <button class="ibtn" data-act="dlcard" title="Baixar PNG" aria-label="Baixar PNG"${svg ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></section>
-    ${gfilter}
-    <section class="cs"><button class="csnav" data-cs="-1" aria-label="Formato anterior">‹</button>${view}<button class="csnav" data-cs="1" aria-label="Próximo formato">›</button></section>
-    <div class="csinfo"><b>${vis.indexOf(i) + 1} / ${vis.length} · ${esc(sl.name)}</b><span>${esc(dim.hint ?? '')}</span></div>
-    ${fmts}
-    <div class="btns csdots" role="group" aria-label="Formatos do cartão">${chips}</div>
-    ${cap}
-    <span class="note">Cada jogo aparece com o modo que mais ganhou rating em 30 dias. No AoE2 e no AoM o padrão é o 1v1, e o Team só entra se ganhou mais. Use as setas do teclado ou os botões para trocar de formato. Mude os destaques em config/display.json.</span>`;
+  // jogos: ícones redondos; os que não têm cartão próprio ficam esmaecidos
+  const have = slideGames();
+  const gb = (id, inner, label, dim0) => `<button class="gcir${(state.cgame || 'all') === id ? ' on' : ''}${dim0 ? ' off' : ''}" data-cgame="${id}" title="${esc(label)}" aria-label="${esc(label)}" aria-pressed="${(state.cgame || 'all') === id}"${dim0 ? ' disabled' : ''}>${inner}</button>`;
+  const gfilter = `<div class="csgames" role="group" aria-label="Filtrar por jogo">${gb('all', '<span>Todos</span>', 'Todos os jogos', false)}${GAMES.map((g) => gb(g.id, icon(g.id, 26), g.name + (have.includes(g.id) ? '' : ' · sem cartão próprio'), !have.includes(g.id))).join('')}</div>`;
+  const tabs = `<div class="seg" role="tablist" aria-label="Tipo de cartão">${CTABS.map(([t, l]) => `<button role="tab" class="${t === tab ? 'on' : ''}" data-ctab="${t}" aria-selected="${t === tab}"${tabCount(t) ? '' : ' disabled'}>${l}</button>`).join('')}</div>`;
+  const per = tab === 'periodo' ? `<div class="seg sm" role="group" aria-label="Período">${vis.map((k) => `<button class="${k === i ? 'on' : ''}" data-csi="${k}" aria-pressed="${k === i}">${esc(PSHORT[SLIDES[k].id] || SLIDES[k].name)}</button>`).join('')}</div>` : '';
+  const th = (k) => `<button class="cth${k === i ? ' on' : ''}" data-csi="${k}" title="${esc(SLIDES[k].name)}" aria-label="${esc(SLIDES[k].name)}"><span class="ctp">${thumbSvg(SLIDES[k], k, rows)}</span><small>${esc(SLIDES[k].name)}</small></button>`;
+  const grid = state.cgrid ? `<div class="cgrid">${vis.map(th).join('')}</div>` : '';
+  const strip = !state.cgrid && tab !== 'periodo' && vis.length > 1 ? `<div class="cstrip">${vis.map(th).join('')}</div>` : '';
+  const fm = sl.period ? `<div class="fmts" role="group" aria-label="Formato do post">${Object.entries(FORMATS_PERIOD).map(([id, f]) => `<button class="fmt${curFmt() === id ? ' on' : ''}" data-cfmt="${id}" aria-pressed="${curFmt() === id}" title="${esc(f.name)}" aria-label="${esc(f.name)}"><i style="width:${FIC[id][0]}px;height:${FIC[id][1]}px"></i><small>${id === 'horizontal' ? '16:9' : id === 'feed' ? '1:1' : '9:16'}</small></button>`).join('')}</div>` : '';
+  const gridBtn = `<button class="ibtn" data-cgrid="1" title="${state.cgrid ? 'Ver um cartão' : 'Ver todos em grade'}" aria-label="${state.cgrid ? 'Ver um cartão' : 'Ver todos em grade'}" aria-pressed="${!!state.cgrid}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>`;
+  const dlb = `<button class="cta csdl" data-act="dlcard"${svg ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Baixar</button>`;
+  $app.innerHTML = `${gfilter}
+    <section class="csl">
+      <aside class="csctl">${tabs}${per}${gridBtn}<div class="csinfo"><b>${vis.indexOf(i) + 1} / ${vis.length} · ${esc(sl.name)}</b><span>${esc(dim.hint ?? '')}</span></div></aside>
+      <div class="csmain">${state.cgrid ? grid : `<div class="cs"><button class="csnav" data-cs="-1" aria-label="Cartão anterior">‹</button>${view}<button class="csnav" data-cs="1" aria-label="Próximo cartão">›</button></div>${strip}`}</div>
+    </section>
+    <div class="csbar">${fm}${dlb}</div>`;
 }
 
 async function downloadCard() {
@@ -326,9 +344,12 @@ async function downloadCard() {
 }
 
 $app.addEventListener('click', (e) => {
+  const tb = e.target.closest('[data-ctab]'), gr = e.target.closest('[data-cgrid]');
+  if (tb) { state.ctab = tb.dataset.ctab; render(); return; }
+  if (gr) { state.cgrid = !state.cgrid; render(); return; }
   const n = e.target.closest('[data-cs]'), k = e.target.closest('[data-csi]'), gm = e.target.closest('[data-cgame]'), ff = e.target.closest('[data-cfmt]'), cp = e.target.closest('[data-act="copycap"]');
   if (n) { moveSlide(Number(n.dataset.cs)); render(); }
-  if (k) { state.cslide = Number(k.dataset.csi); render(); }
+  if (k) { state.cslide = Number(k.dataset.csi); state.cgrid = false; render(); }
   if (gm) { state.cgame = gm.dataset.cgame; render(); }
   if (ff) { state.cfmt = ff.dataset.cfmt; render(); }
   if (cp) {
