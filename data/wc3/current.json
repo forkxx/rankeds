@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-04T00:02:16.322Z",
+  "fetchedAt": "2026-12-04T03:00:46.125Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -15,7 +15,7 @@
       "label": "1v1 Human",
       "rating": 1588,
       "peak": null,
-      "rank": 87,
+      "rank": 88,
       "tier": null,
       "wins": 24,
       "losses": 28,
@@ -30,7 +30,7 @@
       "label": "1v1 Orc",
       "rating": 1526,
       "peak": null,
-      "rank": 27,
+      "rank": 28,
       "tier": null,
       "wins": 32,
       "losses": 35,
@@ -41,11 +41,26 @@
       "percentile": 24
     },
     {
+      "id": "1v1_random",
+      "label": "1v1 Random",
+      "rating": 1575,
+      "peak": null,
+      "rank": null,
+      "tier": null,
+      "wins": 2,
+      "losses": 0,
+      "draws": null,
+      "lastGameAt": "2026-12-04T02:54:35.077Z",
+      "season": 25,
+      "stale": false,
+      "percentile": 20
+    },
+    {
       "id": "1v1_nightelf",
       "label": "1v1 Night Elf",
       "rating": 1496,
       "peak": null,
-      "rank": 96,
+      "rank": 99,
       "tier": null,
       "wins": 17,
       "losses": 19,
@@ -53,7 +68,7 @@
       "lastGameAt": "2026-12-03T19:49:50.929Z",
       "season": 25,
       "stale": false,
-      "percentile": 26.8
+      "percentile": 26.7
     },
     {
       "id": "direct_strike",
@@ -84,21 +99,6 @@
       "season": 25,
       "stale": false,
       "percentile": 10.6
-    },
-    {
-      "id": "1v1_random",
-      "label": "1v1 Random",
-      "rating": 1562,
-      "peak": null,
-      "rank": 40,
-      "tier": null,
-      "wins": 2,
-      "losses": 7,
-      "draws": null,
-      "lastGameAt": "2026-03-10T04:13:36.699Z",
-      "season": 24,
-      "stale": true,
-      "percentile": 17.6
     },
     {
       "id": "2v2",
@@ -193,6 +193,22 @@
   ],
   "recent": [
     {
+      "playedAt": "2026-12-04T02:54:35.077Z",
+      "mode": "1v1_random",
+      "result": "win",
+      "ratingAfter": 1575,
+      "opponent": "Andrewscott · Northern Isles",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-04T02:35:46.967Z",
+      "mode": "1v1_random",
+      "result": "win",
+      "ratingAfter": 1567,
+      "opponent": "XiaoKeAi · Hammerfall",
+      "detail": null
+    },
+    {
       "playedAt": "2026-12-03T19:49:50.929Z",
       "mode": "1v1_nightelf",
       "result": "win",
@@ -254,22 +270,6 @@
       "result": "loss",
       "ratingAfter": 1478,
       "opponent": "Igor768 · Fading Autumn",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-11-19T20:26:06.357Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1490,
-      "opponent": "saibotzinho · Scrimmage",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-11-19T20:04:14.805Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1481,
-      "opponent": "cs7792b · Tidehunters",
       "detail": null
     }
   ]
