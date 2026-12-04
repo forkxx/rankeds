@@ -45,7 +45,7 @@ const shortDate = (t) => new Date(t).toLocaleDateString('pt-BR', { day: '2-digit
 function delta(pts, days) {
   if (pts.length < 2) return null;
   const last = pts[pts.length - 1];
-  const cutoff = last.t - days * DAY;
+  const cutoff = Date.now() - days * DAY; // ancorado em hoje: série parada não vira "variação do mês"
   let base = pts[0];
   for (const p of pts) { if (p.t <= cutoff) base = p; else break; }
   return { value: last.v - base.v, covers: pts[0].t <= cutoff, since: base.t };
