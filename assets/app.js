@@ -152,7 +152,6 @@ function home() {
     ${homeGoals()}
     <section class="hlrow">${homeHighlight()}${homeWeekGame()}</section>
     <section class="hrow">${homeFeed()}<div class="hrow-r">${combined()}</div></section>
-    <p class="note">A página inicial mostra só os modos principais de cada jogo; os demais abrem em “Todos os modos”. Os destaques são editáveis em config/display.json.</p>
     ${homeRefresh()}`;
 }
 
