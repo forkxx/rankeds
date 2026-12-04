@@ -13,6 +13,7 @@ function tipify() {
     groups.get(key).push(n);
   });
   groups.forEach((notes, key) => {
+    if (notes[0] === key) { notes.forEach((n) => n.remove()); return; }
     const id = TIPS.push(notes.map((n) => n.innerHTML).join('<hr>')) - 1;
     const btn = document.createElement('button');
     btn.type = 'button'; btn.className = 'tipbtn'; btn.dataset.tip = id; btn.textContent = '?';
@@ -22,7 +23,7 @@ function tipify() {
       const t = key.querySelector('h2,h1');
       if (t && t.parentElement === key) t.after(btn); else key.appendChild(btn);
       notes.forEach((n) => n.remove());
-    } else { notes[0].replaceWith(btn); }
+    } else { notes.forEach((n) => n.remove()); }
   });
 }
 function closeTip() { const b = document.getElementById('tipbubble'); if (b) b.remove(); }
