@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-04T03:00:46.125Z",
+  "fetchedAt": "2026-12-04T06:00:42.421Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -43,24 +43,24 @@
     {
       "id": "1v1_random",
       "label": "1v1 Random",
-      "rating": 1575,
+      "rating": 1581,
       "peak": null,
-      "rank": null,
+      "rank": 89,
       "tier": null,
-      "wins": 2,
-      "losses": 0,
+      "wins": 4,
+      "losses": 3,
       "draws": null,
-      "lastGameAt": "2026-12-04T02:54:35.077Z",
+      "lastGameAt": "2026-12-04T04:25:39.032Z",
       "season": 25,
       "stale": false,
-      "percentile": 20
+      "percentile": 19.6
     },
     {
       "id": "1v1_nightelf",
       "label": "1v1 Night Elf",
       "rating": 1496,
       "peak": null,
-      "rank": 99,
+      "rank": 100,
       "tier": null,
       "wins": 17,
       "losses": 19,
@@ -193,6 +193,46 @@
   ],
   "recent": [
     {
+      "playedAt": "2026-12-04T04:25:39.032Z",
+      "mode": "1v1_random",
+      "result": "loss",
+      "ratingAfter": 1581,
+      "opponent": "OldKyO · Tidehunters",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-04T04:09:56.821Z",
+      "mode": "1v1_random",
+      "result": "loss",
+      "ratingAfter": 1586,
+      "opponent": "MOON · Echo Isles v2",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-04T04:00:53.803Z",
+      "mode": "1v1_random",
+      "result": "loss",
+      "ratingAfter": 1594,
+      "opponent": "XIAOHAO · Tidehunters",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-04T03:51:47.759Z",
+      "mode": "1v1_random",
+      "result": "win",
+      "ratingAfter": 1598,
+      "opponent": "Love1orcMCiu · Northern Isles",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-04T03:09:35.108Z",
+      "mode": "1v1_random",
+      "result": "win",
+      "ratingAfter": 1585,
+      "opponent": "Mekka · Last Refuge",
+      "detail": null
+    },
+    {
       "playedAt": "2026-12-04T02:54:35.077Z",
       "mode": "1v1_random",
       "result": "win",
@@ -230,46 +270,6 @@
       "result": "win",
       "ratingAfter": 1486,
       "opponent": "PureDoDo · Autumn Leaves v2",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-11-21T02:48:21.932Z",
-      "mode": "1v1_nightelf",
-      "result": "loss",
-      "ratingAfter": 1478,
-      "opponent": "Helloween · Springtime",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-11-21T02:32:12.887Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1489,
-      "opponent": "freebird · Shallow Grave",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-11-21T02:13:06.855Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1478,
-      "opponent": "JUMPINGK · Shallow Grave",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-11-19T21:10:06.581Z",
-      "mode": "1v1_nightelf",
-      "result": "loss",
-      "ratingAfter": 1469,
-      "opponent": "chimchim · Shallow Grave",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-11-19T20:51:45.478Z",
-      "mode": "1v1_nightelf",
-      "result": "loss",
-      "ratingAfter": 1478,
-      "opponent": "Igor768 · Fading Autumn",
       "detail": null
     }
   ]
