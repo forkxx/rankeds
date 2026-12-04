@@ -291,7 +291,7 @@ function cardPage() {
   const gfilter = `<div class="btns csgames" role="group" aria-label="Filtrar por jogo">${gpress('all', 'TODOS')}${slideGames().map((id) => gpress(id, esc((GAMES.find((x) => x.id === id)?.name ?? id).toUpperCase()))).join('')}</div>`;
   const chips = vis.map((k) => { const s = SLIDES[k]; return `<button class="btn" data-csi="${k}" aria-pressed="${k === i}" ${k === i ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${esc(s.name)}</button>`; }).join('');
   const fmts = sl.period ? `<div class="btns csfmts" role="group" aria-label="Formato do post">${Object.entries(FORMATS_PERIOD).map(([id, f]) => `<button class="btn" data-cfmt="${id}" aria-pressed="${curFmt() === id}" ${curFmt() === id ? 'style="background:#232A33;border-color:#3A4452"' : ''}>${esc(f.name)}</button>`).join('')}</div>` : '';
-  const cap = sl.period && sl.caption ? `<div class="cscap"><div class="hd"><b>Legenda para postar</b><button class="btn" data-act="copycap">Copiar legenda</button></div><textarea readonly rows="9" id="cscaptext">${esc(sl.caption())}</textarea></div>` : '';
+  const cap = '';
   $app.innerHTML = `<section class="ghd"><span class="note">Escolha um formato, teste os diferentes visuais e baixe o PNG pronto para postar.</span>
       <button class="ibtn" data-act="dlcard" title="Baixar PNG" aria-label="Baixar PNG"${svg ? '' : ' disabled'}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></button></section>
     ${gfilter}
