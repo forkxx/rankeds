@@ -1,7 +1,7 @@
 {
   "game": "aom",
   "ok": true,
-  "fetchedAt": "2026-12-05T12:00:41.256Z",
+  "fetchedAt": "2026-12-05T15:00:37.709Z",
   "player": {
     "name": "Oni.Forkxx",
     "id": "1073742995",
@@ -14,7 +14,7 @@
       "label": "1v1 Supremacy",
       "rating": 1399,
       "peak": 1412,
-      "rank": 901,
+      "rank": 898,
       "tier": null,
       "wins": 179,
       "losses": 171,
