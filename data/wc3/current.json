@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-05T18:00:37.136Z",
+  "fetchedAt": "2026-12-05T21:00:38.515Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -45,7 +45,7 @@
       "label": "1v1 Random",
       "rating": 1581,
       "peak": null,
-      "rank": 92,
+      "rank": 93,
       "tier": null,
       "wins": 4,
       "losses": 3,
@@ -68,7 +68,7 @@
       "lastGameAt": "2026-12-03T19:49:50.929Z",
       "season": 25,
       "stale": false,
-      "percentile": 26.8
+      "percentile": 26.7
     },
     {
       "id": "direct_strike",
