@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-07T12:00:38.942Z",
+  "fetchedAt": "2026-12-07T15:00:46.274Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -15,7 +15,7 @@
       "label": "1v1 Human",
       "rating": 1588,
       "peak": null,
-      "rank": 100,
+      "rank": 2,
       "tier": null,
       "wins": 24,
       "losses": 28,
@@ -30,7 +30,7 @@
       "label": "1v1 Orc",
       "rating": 1526,
       "peak": null,
-      "rank": 32,
+      "rank": 33,
       "tier": null,
       "wins": 32,
       "losses": 35,
@@ -45,7 +45,7 @@
       "label": "1v1 Random",
       "rating": 1581,
       "peak": null,
-      "rank": 95,
+      "rank": 96,
       "tier": null,
       "wins": 4,
       "losses": 3,
@@ -83,7 +83,7 @@
       "lastGameAt": "2026-11-07T18:49:03.462Z",
       "season": 25,
       "stale": false,
-      "percentile": 20.2
+      "percentile": 20.3
     },
     {
       "id": "mini_dota",
