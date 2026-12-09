@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-09T06:00:40.104Z",
+  "fetchedAt": "2026-12-09T09:00:41.886Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -15,7 +15,7 @@
       "label": "1v1 Human",
       "rating": 1588,
       "peak": null,
-      "rank": 6,
+      "rank": 5,
       "tier": null,
       "wins": 24,
       "losses": 28,
@@ -58,17 +58,17 @@
     {
       "id": "1v1_nightelf",
       "label": "1v1 Night Elf",
-      "rating": 1459,
+      "rating": 1390,
       "peak": null,
-      "rank": 35,
+      "rank": 11,
       "tier": null,
-      "wins": 22,
-      "losses": 27,
+      "wins": 24,
+      "losses": 36,
       "draws": null,
-      "lastGameAt": "2026-12-09T06:00:05.689Z",
+      "lastGameAt": "2026-12-09T08:55:12.995Z",
       "season": 25,
       "stale": false,
-      "percentile": 28.7
+      "percentile": 36.3
     },
     {
       "id": "direct_strike",
@@ -193,83 +193,83 @@
   ],
   "recent": [
     {
-      "playedAt": "2026-12-09T06:00:05.689Z",
+      "playedAt": "2026-12-09T08:55:12.995Z",
       "mode": "1v1_nightelf",
       "result": "loss",
-      "ratingAfter": 1459,
-      "opponent": "ZMANN · Echo Isles v2",
+      "ratingAfter": 1390,
+      "opponent": "chirswe · Shallow Grave",
       "detail": null
     },
     {
-      "playedAt": "2026-12-09T05:38:14.139Z",
+      "playedAt": "2026-12-09T08:37:15.834Z",
       "mode": "1v1_nightelf",
       "result": "win",
-      "ratingAfter": 1470,
-      "opponent": "ZMANN · Shallow Grave",
+      "ratingAfter": 1401,
+      "opponent": "chirswe · Springtime",
       "detail": null
     },
     {
-      "playedAt": "2026-12-09T05:23:50.097Z",
+      "playedAt": "2026-12-09T08:15:45.792Z",
       "mode": "1v1_nightelf",
       "result": "loss",
-      "ratingAfter": 1461,
-      "opponent": "freebird · Shallow Grave",
+      "ratingAfter": 1392,
+      "opponent": "chirswe · Hammerfall",
       "detail": null
     },
     {
-      "playedAt": "2026-12-09T05:00:40.980Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1471,
-      "opponent": "congtangtang · Scrimmage",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-09T04:13:04.883Z",
+      "playedAt": "2026-12-09T08:13:12.788Z",
       "mode": "1v1_nightelf",
       "result": "loss",
-      "ratingAfter": 1460,
-      "opponent": "tal · Shallow Grave",
+      "ratingAfter": 1404,
+      "opponent": "Clown · Northern Isles",
       "detail": null
     },
     {
-      "playedAt": "2026-12-09T03:49:49.846Z",
+      "playedAt": "2026-12-09T07:51:43.086Z",
       "mode": "1v1_nightelf",
       "result": "loss",
-      "ratingAfter": 1471,
-      "opponent": "岱宗 · Autumn Leaves v2",
+      "ratingAfter": 1410,
+      "opponent": "Vx77777 · Shallow Grave",
       "detail": null
     },
     {
-      "playedAt": "2026-12-09T03:20:38.027Z",
+      "playedAt": "2026-12-09T07:41:06.729Z",
       "mode": "1v1_nightelf",
       "result": "win",
-      "ratingAfter": 1483,
-      "opponent": "Life · Fading Autumn",
+      "ratingAfter": 1421,
+      "opponent": "K0rbinian · Northern Isles",
       "detail": null
     },
     {
-      "playedAt": "2026-12-09T03:03:34.632Z",
+      "playedAt": "2026-12-09T07:17:45.592Z",
       "mode": "1v1_nightelf",
       "result": "loss",
-      "ratingAfter": 1474,
-      "opponent": "Life · Northern Isles",
+      "ratingAfter": 1413,
+      "opponent": "和谐的盒子 · Hammerfall",
       "detail": null
     },
     {
-      "playedAt": "2026-12-09T02:41:49.504Z",
-      "mode": "1v1_undead",
-      "result": "win",
-      "ratingAfter": 1488,
-      "opponent": "Life · Hammerfall",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-09T02:24:13.463Z",
+      "playedAt": "2026-12-09T07:03:57.467Z",
       "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1486,
-      "opponent": "Seiya07 · Springtime",
+      "result": "loss",
+      "ratingAfter": 1421,
+      "opponent": "coolguitar · Turtle Rock v2",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-09T06:51:42.113Z",
+      "mode": "1v1_nightelf",
+      "result": "loss",
+      "ratingAfter": 1424,
+      "opponent": "endofUD · Scrimmage",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-09T06:33:39.078Z",
+      "mode": "1v1_nightelf",
+      "result": "loss",
+      "ratingAfter": 1435,
+      "opponent": "MishkoWtf · Shallow Grave",
       "detail": null
     }
   ]
