@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-09T15:00:48.096Z",
+  "fetchedAt": "2026-12-09T18:00:38.677Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -15,7 +15,7 @@
       "label": "1v1 Human",
       "rating": 1588,
       "peak": null,
-      "rank": 6,
+      "rank": 8,
       "tier": null,
       "wins": 24,
       "losses": 28,
