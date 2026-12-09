@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-09T00:00:45.238Z",
+  "fetchedAt": "2026-12-09T03:00:42.609Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -58,17 +58,17 @@
     {
       "id": "1v1_nightelf",
       "label": "1v1 Night Elf",
-      "rating": 1496,
+      "rating": 1486,
       "peak": null,
-      "rank": 10,
+      "rank": 77,
       "tier": null,
-      "wins": 17,
-      "losses": 19,
+      "wins": 19,
+      "losses": 22,
       "draws": null,
-      "lastGameAt": "2026-12-03T19:49:50.929Z",
+      "lastGameAt": "2026-12-09T02:24:13.463Z",
       "season": 25,
       "stale": false,
-      "percentile": 26.8
+      "percentile": 27.4
     },
     {
       "id": "direct_strike",
@@ -84,6 +84,21 @@
       "season": 25,
       "stale": false,
       "percentile": 20.2
+    },
+    {
+      "id": "1v1_undead",
+      "label": "1v1 Undead",
+      "rating": 1488,
+      "peak": null,
+      "rank": null,
+      "tier": null,
+      "wins": 1,
+      "losses": 1,
+      "draws": null,
+      "lastGameAt": "2026-12-09T02:41:49.504Z",
+      "season": 25,
+      "stale": false,
+      "percentile": 27.4
     },
     {
       "id": "mini_dota",
@@ -114,21 +129,6 @@
       "season": 24,
       "stale": true,
       "percentile": 54.1
-    },
-    {
-      "id": "1v1_undead",
-      "label": "1v1 Undead",
-      "rating": 1488,
-      "peak": null,
-      "rank": 44,
-      "tier": null,
-      "wins": 4,
-      "losses": 1,
-      "draws": null,
-      "lastGameAt": "2026-06-13T04:32:01.389Z",
-      "season": 24,
-      "stale": true,
-      "percentile": 22.9
     },
     {
       "id": "2v2_at",
@@ -193,6 +193,62 @@
   ],
   "recent": [
     {
+      "playedAt": "2026-12-09T02:41:49.504Z",
+      "mode": "1v1_undead",
+      "result": "win",
+      "ratingAfter": 1488,
+      "opponent": "Life · Hammerfall",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-09T02:24:13.463Z",
+      "mode": "1v1_nightelf",
+      "result": "win",
+      "ratingAfter": 1486,
+      "opponent": "Seiya07 · Springtime",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-09T02:13:16.447Z",
+      "mode": "1v1_nightelf",
+      "result": "win",
+      "ratingAfter": 1478,
+      "opponent": "TARANTINO · Springtime",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-09T01:58:04.383Z",
+      "mode": "1v1_nightelf",
+      "result": "loss",
+      "ratingAfter": 1466,
+      "opponent": "omincer · Shallow Grave",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-09T01:04:30.488Z",
+      "mode": "1v1_nightelf",
+      "result": "loss",
+      "ratingAfter": 1479,
+      "opponent": "MWP · Fading Autumn",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-09T00:52:03.044Z",
+      "mode": "1v1_undead",
+      "result": "loss",
+      "ratingAfter": 1474,
+      "opponent": "tree1 · Shallow Grave",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-09T00:33:18.013Z",
+      "mode": "1v1_nightelf",
+      "result": "loss",
+      "ratingAfter": 1488,
+      "opponent": "chineseninja · Last Refuge",
+      "detail": null
+    },
+    {
       "playedAt": "2026-12-04T04:25:39.032Z",
       "mode": "1v1_random",
       "result": "loss",
@@ -214,62 +270,6 @@
       "result": "loss",
       "ratingAfter": 1594,
       "opponent": "XIAOHAO · Tidehunters",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-04T03:51:47.759Z",
-      "mode": "1v1_random",
-      "result": "win",
-      "ratingAfter": 1598,
-      "opponent": "Love1orcMCiu · Northern Isles",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-04T03:09:35.108Z",
-      "mode": "1v1_random",
-      "result": "win",
-      "ratingAfter": 1585,
-      "opponent": "Mekka · Last Refuge",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-04T02:54:35.077Z",
-      "mode": "1v1_random",
-      "result": "win",
-      "ratingAfter": 1575,
-      "opponent": "Andrewscott · Northern Isles",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-04T02:35:46.967Z",
-      "mode": "1v1_random",
-      "result": "win",
-      "ratingAfter": 1567,
-      "opponent": "XiaoKeAi · Hammerfall",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-03T19:49:50.929Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1496,
-      "opponent": "khis · Springtime",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-03T19:23:05.741Z",
-      "mode": "1v1_orc",
-      "result": "win",
-      "ratingAfter": 1526,
-      "opponent": "Magoo · Scrimmage",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-11-21T03:02:54.985Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1486,
-      "opponent": "PureDoDo · Autumn Leaves v2",
       "detail": null
     }
   ]
