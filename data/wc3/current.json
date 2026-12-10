@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-09T21:00:38.656Z",
+  "fetchedAt": "2026-12-10T00:00:45.470Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -23,14 +23,14 @@
       "lastGameAt": "2026-11-18T21:55:42.825Z",
       "season": 25,
       "stale": false,
-      "percentile": 19.1
+      "percentile": 19
     },
     {
       "id": "1v1_orc",
       "label": "1v1 Orc",
       "rating": 1526,
       "peak": null,
-      "rank": 41,
+      "rank": 40,
       "tier": null,
       "wins": 32,
       "losses": 35,
@@ -45,7 +45,7 @@
       "label": "1v1 Random",
       "rating": 1581,
       "peak": null,
-      "rank": 99,
+      "rank": 98,
       "tier": null,
       "wins": 4,
       "losses": 3,
@@ -60,7 +60,7 @@
       "label": "1v1 Night Elf",
       "rating": 1390,
       "peak": null,
-      "rank": 12,
+      "rank": 11,
       "tier": null,
       "wins": 24,
       "losses": 36,
@@ -113,7 +113,7 @@
       "lastGameAt": "2026-09-03T22:00:10.364Z",
       "season": 25,
       "stale": false,
-      "percentile": 10.5
+      "percentile": 10.7
     },
     {
       "id": "2v2",
