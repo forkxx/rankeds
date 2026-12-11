@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-11T03:00:40.900Z",
+  "fetchedAt": "2026-12-11T06:00:42.485Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -23,7 +23,7 @@
       "lastGameAt": "2026-11-18T21:55:42.825Z",
       "season": 25,
       "stale": false,
-      "percentile": 19.1
+      "percentile": 19
     },
     {
       "id": "1v1_orc",
@@ -60,7 +60,7 @@
       "label": "1v1 Night Elf",
       "rating": 1390,
       "peak": null,
-      "rank": 14,
+      "rank": 15,
       "tier": null,
       "wins": 24,
       "losses": 36,
