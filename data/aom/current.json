@@ -1,7 +1,7 @@
 {
   "game": "aom",
   "ok": true,
-  "fetchedAt": "2026-12-12T03:00:37.431Z",
+  "fetchedAt": "2026-12-12T06:00:40.740Z",
   "player": {
     "name": "Oni.Forkxx",
     "id": "1073742995",
@@ -12,21 +12,21 @@
     {
       "id": "1v1",
       "label": "1v1 Supremacy",
-      "rating": 1300,
+      "rating": 1275,
       "peak": 1412,
-      "rank": 1278,
+      "rank": 1395,
       "tier": null,
-      "wins": 180,
-      "losses": 179,
+      "wins": 182,
+      "losses": 183,
       "draws": null,
-      "lastGameAt": "2026-12-12T02:58:54.000Z"
+      "lastGameAt": "2026-12-12T05:38:42.000Z"
     },
     {
       "id": "team",
       "label": "Team Supremacy",
       "rating": 1379,
       "peak": 1427,
-      "rank": 829,
+      "rank": 826,
       "tier": null,
       "wins": 124,
       "losses": 93,
@@ -36,83 +36,83 @@
   ],
   "recent": [
     {
-      "playedAt": "2026-12-12T02:58:54.000Z",
+      "playedAt": "2026-12-12T05:38:42.000Z",
+      "mode": "1v1",
+      "result": "loss",
+      "ratingAfter": 1275,
+      "opponent": "hades · megalopolis",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-12T05:38:42.000Z",
       "mode": "1v1",
       "result": "win",
+      "ratingAfter": 1377,
+      "opponent": "odin · megalopolis",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-12T05:19:18.000Z",
+      "mode": "1v1",
+      "result": "loss",
       "ratingAfter": 1288,
-      "opponent": "ra · megalopolis",
+      "opponent": "poseidon · steppe",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T02:58:54.000Z",
-      "mode": "1v1",
-      "result": "loss",
-      "ratingAfter": 1300,
-      "opponent": "isis · megalopolis",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T02:33:50.000Z",
-      "mode": "1v1",
-      "result": "loss",
-      "ratingAfter": 1318,
-      "opponent": "nüwa · blue lagoon",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T02:33:50.000Z",
+      "playedAt": "2026-12-12T05:19:18.000Z",
       "mode": "1v1",
       "result": "win",
-      "ratingAfter": 1466,
-      "opponent": "thor · blue lagoon",
+      "ratingAfter": 1509,
+      "opponent": "oranos · steppe",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T02:09:56.000Z",
-      "mode": "1v1",
-      "result": "loss",
-      "ratingAfter": 1205,
-      "opponent": "kronos · mirage",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T02:09:56.000Z",
+      "playedAt": "2026-12-12T04:59:35.000Z",
       "mode": "1v1",
       "result": "win",
-      "ratingAfter": 1328,
-      "opponent": "poseidon · mirage",
+      "ratingAfter": 1337,
+      "opponent": "isis · alfheim",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T02:04:33.000Z",
+      "playedAt": "2026-12-12T04:59:35.000Z",
       "mode": "1v1",
       "result": "loss",
-      "ratingAfter": 1317,
-      "opponent": "kronos · giza",
+      "ratingAfter": 1296,
+      "opponent": "hades · alfheim",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T02:04:33.000Z",
+      "playedAt": "2026-12-12T04:28:18.000Z",
       "mode": "1v1",
       "result": "win",
-      "ratingAfter": 1362,
-      "opponent": "hades · giza",
+      "ratingAfter": 1321,
+      "opponent": "ra · giza",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T01:47:57.000Z",
-      "mode": "1v1",
-      "result": "win",
-      "ratingAfter": 1386,
-      "opponent": "freyr · midgard",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T01:47:57.000Z",
+      "playedAt": "2026-12-12T04:28:18.000Z",
       "mode": "1v1",
       "result": "loss",
-      "ratingAfter": 1332,
-      "opponent": "isis · midgard",
+      "ratingAfter": 1312,
+      "opponent": "tsukuyomi · giza",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-12T03:52:51.000Z",
+      "mode": "1v1",
+      "result": "loss",
+      "ratingAfter": 1259,
+      "opponent": "ra · alfheim",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-12T03:52:51.000Z",
+      "mode": "1v1",
+      "result": "win",
+      "ratingAfter": 1329,
+      "opponent": "gaia · alfheim",
       "detail": null
     }
   ],
@@ -130,13 +130,13 @@
       },
       {
         "god": "poseidon",
-        "games": 37,
+        "games": 38,
         "wins": 27
       },
       {
         "god": "tsukuyomi",
-        "games": 13,
-        "wins": 8
+        "games": 15,
+        "wins": 9
       },
       {
         "god": "set",
@@ -145,7 +145,7 @@
       },
       {
         "god": "hades",
-        "games": 63,
+        "games": 65,
         "wins": 36
       },
       {
@@ -194,14 +194,14 @@
         "wins": 8
       },
       {
+        "god": "gaia",
+        "games": 25,
+        "wins": 10
+      },
+      {
         "god": "fuxi",
         "games": 8,
         "wins": 3
-      },
-      {
-        "god": "gaia",
-        "games": 24,
-        "wins": 9
       },
       {
         "god": "kronos",

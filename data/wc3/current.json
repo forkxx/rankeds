@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-12T03:00:37.199Z",
+  "fetchedAt": "2026-12-12T06:00:40.423Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -38,7 +38,7 @@
       "lastGameAt": "2026-12-03T19:23:05.741Z",
       "season": 25,
       "stale": false,
-      "percentile": 24
+      "percentile": 23.9
     },
     {
       "id": "1v1_random",
