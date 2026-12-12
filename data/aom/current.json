@@ -1,7 +1,7 @@
 {
   "game": "aom",
   "ok": true,
-  "fetchedAt": "2026-12-12T06:00:40.740Z",
+  "fetchedAt": "2026-12-12T09:00:39.278Z",
   "player": {
     "name": "Oni.Forkxx",
     "id": "1073742995",
@@ -12,21 +12,21 @@
     {
       "id": "1v1",
       "label": "1v1 Supremacy",
-      "rating": 1275,
+      "rating": 1237,
       "peak": 1412,
-      "rank": 1395,
+      "rank": 1584,
       "tier": null,
-      "wins": 182,
-      "losses": 183,
+      "wins": 184,
+      "losses": 187,
       "draws": null,
-      "lastGameAt": "2026-12-12T05:38:42.000Z"
+      "lastGameAt": "2026-12-12T08:08:40.000Z"
     },
     {
       "id": "team",
       "label": "Team Supremacy",
       "rating": 1379,
       "peak": 1427,
-      "rank": 826,
+      "rank": 827,
       "tier": null,
       "wins": 124,
       "losses": 93,
@@ -36,97 +36,97 @@
   ],
   "recent": [
     {
-      "playedAt": "2026-12-12T05:38:42.000Z",
+      "playedAt": "2026-12-12T08:08:40.000Z",
       "mode": "1v1",
       "result": "loss",
-      "ratingAfter": 1275,
-      "opponent": "hades · megalopolis",
+      "ratingAfter": 1129,
+      "opponent": "susanoo · yellow river",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T05:38:42.000Z",
+      "playedAt": "2026-12-12T08:08:40.000Z",
       "mode": "1v1",
       "result": "win",
-      "ratingAfter": 1377,
-      "opponent": "odin · megalopolis",
+      "ratingAfter": 1237,
+      "opponent": "hades · yellow river",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T05:19:18.000Z",
+      "playedAt": "2026-12-12T07:41:43.000Z",
+      "mode": "1v1",
+      "result": "win",
+      "ratingAfter": 1310,
+      "opponent": "gaia · savannah",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-12T07:41:43.000Z",
       "mode": "1v1",
       "result": "loss",
-      "ratingAfter": 1288,
-      "opponent": "poseidon · steppe",
+      "ratingAfter": 1225,
+      "opponent": "hades · savannah",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T05:19:18.000Z",
+      "playedAt": "2026-12-12T07:27:14.000Z",
       "mode": "1v1",
       "result": "win",
-      "ratingAfter": 1509,
-      "opponent": "oranos · steppe",
+      "ratingAfter": 1297,
+      "opponent": "gaia · steppe",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T04:59:35.000Z",
-      "mode": "1v1",
-      "result": "win",
-      "ratingAfter": 1337,
-      "opponent": "isis · alfheim",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T04:59:35.000Z",
+      "playedAt": "2026-12-12T07:27:14.000Z",
       "mode": "1v1",
       "result": "loss",
-      "ratingAfter": 1296,
-      "opponent": "hades · alfheim",
+      "ratingAfter": 1238,
+      "opponent": "tsukuyomi · steppe",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T04:28:18.000Z",
-      "mode": "1v1",
-      "result": "win",
-      "ratingAfter": 1321,
-      "opponent": "ra · giza",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T04:28:18.000Z",
+      "playedAt": "2026-12-12T07:03:01.000Z",
       "mode": "1v1",
       "result": "loss",
-      "ratingAfter": 1312,
-      "opponent": "tsukuyomi · giza",
+      "ratingAfter": 1140,
+      "opponent": "loki · valley of kings",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T03:52:51.000Z",
-      "mode": "1v1",
-      "result": "loss",
-      "ratingAfter": 1259,
-      "opponent": "ra · alfheim",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T03:52:51.000Z",
+      "playedAt": "2026-12-12T07:03:01.000Z",
       "mode": "1v1",
       "result": "win",
-      "ratingAfter": 1329,
-      "opponent": "gaia · alfheim",
+      "ratingAfter": 1253,
+      "opponent": "nüwa · valley of kings",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-12T06:38:38.000Z",
+      "mode": "1v1",
+      "result": "win",
+      "ratingAfter": 1157,
+      "opponent": "susanoo · mount olympus",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-12T06:38:38.000Z",
+      "mode": "1v1",
+      "result": "loss",
+      "ratingAfter": 1241,
+      "opponent": "zeus · mount olympus",
       "detail": null
     }
   ],
   "extras": {
     "gods": [
       {
-        "god": "huitzilopochtli",
-        "games": 2,
-        "wins": 2
-      },
-      {
         "god": "tezcatlipoca",
         "games": 1,
         "wins": 1
+      },
+      {
+        "god": "huitzilopochtli",
+        "games": 2,
+        "wins": 2
       },
       {
         "god": "poseidon",
@@ -134,29 +134,29 @@
         "wins": 27
       },
       {
-        "god": "tsukuyomi",
-        "games": 15,
-        "wins": 9
-      },
-      {
         "god": "set",
         "games": 10,
         "wins": 6
       },
       {
+        "god": "tsukuyomi",
+        "games": 16,
+        "wins": 9
+      },
+      {
+        "god": "nüwa",
+        "games": 9,
+        "wins": 5
+      },
+      {
         "god": "hades",
-        "games": 65,
-        "wins": 36
+        "games": 67,
+        "wins": 37
       },
       {
         "god": "isis",
         "games": 22,
         "wins": 12
-      },
-      {
-        "god": "nüwa",
-        "games": 8,
-        "wins": 4
       },
       {
         "god": "shennong",
@@ -174,12 +174,12 @@
         "wins": 9
       },
       {
-        "god": "quetzalcoatl",
+        "god": "oranos",
         "games": 11,
         "wins": 5
       },
       {
-        "god": "oranos",
+        "god": "quetzalcoatl",
         "games": 11,
         "wins": 5
       },
@@ -189,14 +189,14 @@
         "wins": 8
       },
       {
-        "god": "zeus",
-        "games": 19,
-        "wins": 8
-      },
-      {
         "god": "gaia",
         "games": 25,
         "wins": 10
+      },
+      {
+        "god": "zeus",
+        "games": 21,
+        "wins": 8
       },
       {
         "god": "fuxi",
