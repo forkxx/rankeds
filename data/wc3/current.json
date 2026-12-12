@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-12T00:00:48.787Z",
+  "fetchedAt": "2026-12-12T03:00:37.199Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -15,7 +15,7 @@
       "label": "1v1 Human",
       "rating": 1588,
       "peak": null,
-      "rank": 13,
+      "rank": 14,
       "tier": null,
       "wins": 24,
       "losses": 28,
@@ -98,7 +98,7 @@
       "lastGameAt": "2026-12-09T02:41:49.504Z",
       "season": 25,
       "stale": false,
-      "percentile": 27.4
+      "percentile": 27.3
     },
     {
       "id": "mini_dota",
