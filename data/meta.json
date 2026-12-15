@@ -1,21 +1,23 @@
 {
-  "generatedAt": "2026-12-15T18:00:40.919Z",
+  "generatedAt": "2026-12-15T21:00:48.992Z",
   "games": {
     "chess": {
       "ok": true,
-      "fetchedAt": "2026-12-15T18:00:40.919Z"
+      "fetchedAt": "2026-12-15T21:00:48.992Z"
     },
     "aoe2": {
-      "ok": true,
-      "fetchedAt": "2026-12-15T18:00:40.919Z"
+      "ok": false,
+      "error": "HTTP 503 em /leaderboard/getPersonalStat",
+      "fetchedAt": "2026-12-15T21:00:48.992Z",
+      "lastSuccessAt": "2026-12-15T18:00:40.919Z"
     },
     "wc3": {
       "ok": true,
-      "fetchedAt": "2026-12-15T18:00:40.919Z"
+      "fetchedAt": "2026-12-15T21:00:48.992Z"
     },
     "aom": {
       "ok": true,
-      "fetchedAt": "2026-12-15T18:00:40.919Z"
+      "fetchedAt": "2026-12-15T21:00:48.992Z"
     }
   }
 }
