@@ -1,7 +1,7 @@
 {
   "game": "chess",
   "ok": true,
-  "fetchedAt": "2026-12-21T03:00:37.872Z",
+  "fetchedAt": "2026-12-21T06:00:40.540Z",
   "player": {
     "name": "Maximilian Rox",
     "id": "163731237",
@@ -12,14 +12,14 @@
     {
       "id": "rapid",
       "label": "Rapid",
-      "rating": 666,
+      "rating": 680,
       "peak": 886,
       "rank": null,
       "tier": null,
-      "wins": 230,
-      "losses": 236,
+      "wins": 233,
+      "losses": 237,
       "draws": 28,
-      "lastGameAt": "2026-12-03T18:38:59.000Z"
+      "lastGameAt": "2026-12-21T04:36:37.000Z"
     },
     {
       "id": "blitz",
@@ -59,6 +59,38 @@
     }
   ],
   "recent": [
+    {
+      "playedAt": "2026-12-21T04:36:37.000Z",
+      "mode": "rapid",
+      "result": "win",
+      "ratingAfter": 680,
+      "opponent": "Amplitwist74 (584)",
+      "detail": "https://www.chess.com/game/live/190303159024"
+    },
+    {
+      "playedAt": "2026-12-21T04:09:52.000Z",
+      "mode": "rapid",
+      "result": "win",
+      "ratingAfter": 674,
+      "opponent": "Okey-bye (686)",
+      "detail": "https://www.chess.com/game/live/190302126156"
+    },
+    {
+      "playedAt": "2026-12-21T03:48:36.000Z",
+      "mode": "rapid",
+      "result": "win",
+      "ratingAfter": 665,
+      "opponent": "juniorjaat (623)",
+      "detail": "https://www.chess.com/game/live/190301796030"
+    },
+    {
+      "playedAt": "2026-12-21T03:41:58.000Z",
+      "mode": "rapid",
+      "result": "loss",
+      "ratingAfter": 658,
+      "opponent": "LeBritt_T (674)",
+      "detail": "https://www.chess.com/game/live/190301392468"
+    },
     {
       "playedAt": "2026-12-03T18:38:59.000Z",
       "mode": "rapid",
@@ -106,38 +138,6 @@
       "ratingAfter": 667,
       "opponent": "alpinedude013053 (648)",
       "detail": "https://www.chess.com/game/live/188586966760"
-    },
-    {
-      "playedAt": "2026-12-03T03:17:15.000Z",
-      "mode": "rapid",
-      "result": "win",
-      "ratingAfter": 676,
-      "opponent": "Edgar559 (728)",
-      "detail": "https://www.chess.com/game/live/188585746974"
-    },
-    {
-      "playedAt": "2026-12-03T02:51:42.000Z",
-      "mode": "rapid",
-      "result": "loss",
-      "ratingAfter": 666,
-      "opponent": "Ronld-aj (706)",
-      "detail": "https://www.chess.com/game/live/188583971786"
-    },
-    {
-      "playedAt": "2026-12-02T07:14:33.000Z",
-      "mode": "rapid",
-      "result": "win",
-      "ratingAfter": 673,
-      "opponent": "ganesh5986 (649)",
-      "detail": "https://www.chess.com/game/live/188511545216"
-    },
-    {
-      "playedAt": "2026-12-02T06:39:16.000Z",
-      "mode": "rapid",
-      "result": "loss",
-      "ratingAfter": 665,
-      "opponent": "BillRob100 (660)",
-      "detail": "https://www.chess.com/game/live/188510241862"
     }
   ]
 }
