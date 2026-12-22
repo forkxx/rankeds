@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-22T18:00:44.456Z",
+  "fetchedAt": "2026-12-22T21:00:47.593Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -60,7 +60,7 @@
       "label": "1v1 Night Elf",
       "rating": 1429,
       "peak": null,
-      "rank": 38,
+      "rank": 37,
       "tier": null,
       "wins": 31,
       "losses": 40,
@@ -68,7 +68,7 @@
       "lastGameAt": "2026-12-17T04:57:10.568Z",
       "season": 25,
       "stale": false,
-      "percentile": 32.1
+      "percentile": 32
     },
     {
       "id": "direct_strike",
@@ -113,7 +113,7 @@
       "lastGameAt": "2026-09-03T22:00:10.364Z",
       "season": 25,
       "stale": false,
-      "percentile": 9.6
+      "percentile": 9.5
     },
     {
       "id": "2v2",
