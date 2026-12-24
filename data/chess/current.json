@@ -1,7 +1,7 @@
 {
   "game": "chess",
   "ok": true,
-  "fetchedAt": "2026-12-24T03:00:37.195Z",
+  "fetchedAt": "2026-12-24T06:00:51.020Z",
   "player": {
     "name": "Maximilian Rox",
     "id": "163731237",
@@ -12,14 +12,14 @@
     {
       "id": "rapid",
       "label": "Rapid",
-      "rating": 680,
+      "rating": 688,
       "peak": 886,
       "rank": null,
       "tier": null,
-      "wins": 233,
+      "wins": 234,
       "losses": 237,
       "draws": 28,
-      "lastGameAt": "2026-12-21T04:36:37.000Z"
+      "lastGameAt": "2026-12-24T03:25:01.000Z"
     },
     {
       "id": "blitz",
@@ -59,6 +59,14 @@
     }
   ],
   "recent": [
+    {
+      "playedAt": "2026-12-24T03:25:01.000Z",
+      "mode": "rapid",
+      "result": "win",
+      "ratingAfter": 688,
+      "opponent": "Mayur0901 (662)",
+      "detail": "https://www.chess.com/game/live/190615578014"
+    },
     {
       "playedAt": "2026-12-21T04:36:37.000Z",
       "mode": "rapid",
@@ -130,14 +138,6 @@
       "ratingAfter": 675,
       "opponent": "PS5838383 (611)",
       "detail": "https://www.chess.com/game/live/188635878074"
-    },
-    {
-      "playedAt": "2026-12-03T03:38:57.000Z",
-      "mode": "rapid",
-      "result": "loss",
-      "ratingAfter": 667,
-      "opponent": "alpinedude013053 (648)",
-      "detail": "https://www.chess.com/game/live/188586966760"
     }
   ]
 }
