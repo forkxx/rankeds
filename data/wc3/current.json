@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-25T00:00:47.318Z",
+  "fetchedAt": "2026-12-25T03:01:00.736Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -58,17 +58,17 @@
     {
       "id": "1v1_nightelf",
       "label": "1v1 Night Elf",
-      "rating": 1429,
+      "rating": 1433,
       "peak": null,
-      "rank": 37,
+      "rank": 27,
       "tier": null,
-      "wins": 31,
-      "losses": 40,
+      "wins": 32,
+      "losses": 41,
       "draws": null,
-      "lastGameAt": "2026-12-17T04:57:10.568Z",
+      "lastGameAt": "2026-12-25T01:09:27.111Z",
       "season": 25,
       "stale": false,
-      "percentile": 32
+      "percentile": 31.6
     },
     {
       "id": "direct_strike",
@@ -83,7 +83,7 @@
       "lastGameAt": "2026-11-07T18:49:03.462Z",
       "season": 25,
       "stale": false,
-      "percentile": 20.2
+      "percentile": 20.1
     },
     {
       "id": "1v1_undead",
@@ -113,7 +113,7 @@
       "lastGameAt": "2026-09-03T22:00:10.364Z",
       "season": 25,
       "stale": false,
-      "percentile": 9.4
+      "percentile": 9.7
     },
     {
       "id": "2v2",
@@ -193,6 +193,22 @@
   ],
   "recent": [
     {
+      "playedAt": "2026-12-25T01:09:27.111Z",
+      "mode": "1v1_nightelf",
+      "result": "win",
+      "ratingAfter": 1433,
+      "opponent": "RenAndStimpy · Autumn Leaves v2",
+      "detail": null
+    },
+    {
+      "playedAt": "2026-12-25T00:26:26.682Z",
+      "mode": "1v1_nightelf",
+      "result": "loss",
+      "ratingAfter": 1422,
+      "opponent": "OldKorean · Echo Isles v2",
+      "detail": null
+    },
+    {
       "playedAt": "2026-12-17T04:57:10.568Z",
       "mode": "1v1_nightelf",
       "result": "win",
@@ -254,22 +270,6 @@
       "result": "win",
       "ratingAfter": 1414,
       "opponent": "和谐的盒子 · Scrimmage",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-17T01:47:25.139Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1402,
-      "opponent": "Re1inner · Tidehunters",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-17T01:32:25.114Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1392,
-      "opponent": "Re1inner · Hammerfall",
       "detail": null
     }
   ]
