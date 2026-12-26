@@ -1,7 +1,7 @@
 {
   "game": "chess",
   "ok": true,
-  "fetchedAt": "2026-12-26T00:00:37.652Z",
+  "fetchedAt": "2026-12-26T03:00:40.607Z",
   "player": {
     "name": "Maximilian Rox",
     "id": "163731237",
@@ -12,14 +12,14 @@
     {
       "id": "rapid",
       "label": "Rapid",
-      "rating": 678,
+      "rating": 687,
       "peak": 886,
       "rank": null,
       "tier": null,
-      "wins": 235,
+      "wins": 236,
       "losses": 239,
       "draws": 28,
-      "lastGameAt": "2026-12-25T05:02:12.000Z"
+      "lastGameAt": "2026-12-26T01:15:01.000Z"
     },
     {
       "id": "blitz",
@@ -59,6 +59,14 @@
     }
   ],
   "recent": [
+    {
+      "playedAt": "2026-12-26T01:15:01.000Z",
+      "mode": "rapid",
+      "result": "win",
+      "ratingAfter": 687,
+      "opponent": "PatrickMagick (694)",
+      "detail": "https://www.chess.com/game/live/190818143258"
+    },
     {
       "playedAt": "2026-12-25T05:02:12.000Z",
       "mode": "rapid",
@@ -130,14 +138,6 @@
       "ratingAfter": 666,
       "opponent": "K4dugameplays (658)",
       "detail": "https://www.chess.com/game/live/188643101126"
-    },
-    {
-      "playedAt": "2026-12-03T18:34:39.000Z",
-      "mode": "rapid",
-      "result": "loss",
-      "ratingAfter": 658,
-      "opponent": "paige_h1 (648)",
-      "detail": "https://www.chess.com/game/live/188641493078"
     }
   ]
 }
