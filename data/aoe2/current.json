@@ -1,7 +1,7 @@
 {
   "game": "aoe2",
   "ok": true,
-  "fetchedAt": "2026-12-28T06:00:38.252Z",
+  "fetchedAt": "2026-12-28T09:00:39.967Z",
   "player": {
     "name": "Oni.Forkxx",
     "id": "702248",
@@ -14,13 +14,13 @@
       "label": "1v1 Random Map",
       "rating": 1004,
       "peak": 1068,
-      "rank": 22612,
+      "rank": 22621,
       "tier": null,
       "wins": 70,
       "losses": 68,
       "draws": null,
       "lastGameAt": "2026-12-16T06:02:20.000Z",
-      "rankTotal": 44946
+      "rankTotal": 44954
     },
     {
       "id": "rm_team",
@@ -33,7 +33,7 @@
       "losses": 63,
       "draws": null,
       "lastGameAt": "2026-12-16T04:06:30.000Z",
-      "rankTotal": 69718
+      "rankTotal": 69705
     }
   ],
   "recent": []
