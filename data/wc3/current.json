@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-28T21:00:48.031Z",
+  "fetchedAt": "2026-12-29T00:00:49.055Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -23,7 +23,7 @@
       "lastGameAt": "2026-11-18T21:55:42.825Z",
       "season": 25,
       "stale": false,
-      "percentile": 19
+      "percentile": 18.9
     },
     {
       "id": "1v1_orc",
@@ -45,7 +45,7 @@
       "label": "1v1 Random",
       "rating": 1581,
       "peak": null,
-      "rank": 8,
+      "rank": 7,
       "tier": null,
       "wins": 4,
       "losses": 3,
@@ -60,7 +60,7 @@
       "label": "1v1 Night Elf",
       "rating": 1433,
       "peak": null,
-      "rank": 26,
+      "rank": 24,
       "tier": null,
       "wins": 32,
       "losses": 41,
@@ -103,17 +103,17 @@
     {
       "id": "mini_dota",
       "label": "Mini Dota",
-      "rating": 1708,
+      "rating": 1692,
       "peak": null,
       "rank": null,
       "tier": null,
       "wins": 1,
-      "losses": 1,
+      "losses": 2,
       "draws": null,
-      "lastGameAt": "2026-09-03T22:00:10.364Z",
+      "lastGameAt": "2026-12-28T21:31:21.043Z",
       "season": 25,
       "stale": false,
-      "percentile": 9.7
+      "percentile": 10.3
     },
     {
       "id": "2v2",
@@ -193,6 +193,14 @@
   ],
   "recent": [
     {
+      "playedAt": "2026-12-28T21:31:21.043Z",
+      "mode": "mini_dota",
+      "result": "loss",
+      "ratingAfter": 1692,
+      "opponent": "xWitchKing, burevij, Grizzly · MiniDota",
+      "detail": null
+    },
+    {
       "playedAt": "2026-12-25T01:09:27.111Z",
       "mode": "1v1_nightelf",
       "result": "win",
@@ -262,14 +270,6 @@
       "result": "loss",
       "ratingAfter": 1399,
       "opponent": "Miha · Northern Isles",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-17T03:35:13.408Z",
-      "mode": "1v1_nightelf",
-      "result": "win",
-      "ratingAfter": 1414,
-      "opponent": "和谐的盒子 · Scrimmage",
       "detail": null
     }
   ]
