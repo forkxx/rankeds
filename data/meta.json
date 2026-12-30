@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-30T03:00:35.797Z",
+  "generatedAt": "2026-12-30T06:00:36.833Z",
   "games": {
     "chess": {
       "ok": true,
-      "fetchedAt": "2026-12-30T03:00:35.797Z"
+      "fetchedAt": "2026-12-30T06:00:36.833Z"
     },
     "aoe2": {
       "ok": true,
-      "fetchedAt": "2026-12-30T03:00:35.797Z"
+      "fetchedAt": "2026-12-30T06:00:36.833Z"
     },
     "wc3": {
       "ok": true,
-      "fetchedAt": "2026-12-30T03:00:35.797Z"
+      "fetchedAt": "2026-12-30T06:00:36.833Z"
     },
     "aom": {
       "ok": true,
-      "fetchedAt": "2026-12-30T03:00:35.797Z"
+      "fetchedAt": "2026-12-30T06:00:36.833Z"
     }
   }
 }
