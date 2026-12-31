@@ -1,7 +1,7 @@
 {
   "game": "wc3",
   "ok": true,
-  "fetchedAt": "2026-12-31T18:00:45.168Z",
+  "fetchedAt": "2026-12-31T21:00:53.957Z",
   "player": {
     "name": "Forkxx",
     "id": "Forkxx#1480",
@@ -45,7 +45,7 @@
       "label": "1v1 Night Elf",
       "rating": 1453,
       "peak": null,
-      "rank": 3,
+      "rank": 2,
       "tier": null,
       "wins": 34,
       "losses": 41,
@@ -60,7 +60,7 @@
       "label": "1v1 Random",
       "rating": 1581,
       "peak": null,
-      "rank": 9,
+      "rank": 8,
       "tier": null,
       "wins": 4,
       "losses": 3,
