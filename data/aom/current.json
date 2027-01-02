@@ -1,7 +1,7 @@
 {
   "game": "aom",
   "ok": true,
-  "fetchedAt": "2027-01-01T21:00:41.423Z",
+  "fetchedAt": "2027-01-02T00:00:39.921Z",
   "player": {
     "name": "Oni.Forkxx",
     "id": "1073742995",
@@ -12,107 +12,107 @@
     {
       "id": "1v1",
       "label": "1v1 Supremacy",
-      "rating": 1237,
+      "rating": 1220,
       "peak": 1412,
-      "rank": 1579,
+      "rank": 1669,
       "tier": null,
-      "wins": 184,
-      "losses": 187,
+      "wins": 187,
+      "losses": 191,
       "draws": null,
-      "lastGameAt": "2026-12-12T08:08:40.000Z"
+      "lastGameAt": "2027-01-01T23:55:05.000Z"
     },
     {
       "id": "team",
       "label": "Team Supremacy",
-      "rating": 1379,
+      "rating": 1355,
       "peak": 1427,
-      "rank": 829,
+      "rank": 923,
       "tier": null,
       "wins": 124,
-      "losses": 93,
+      "losses": 95,
       "draws": null,
-      "lastGameAt": "2026-10-02T21:52:01.000Z"
+      "lastGameAt": "2027-01-01T22:59:58.000Z"
     }
   ],
   "recent": [
     {
-      "playedAt": "2026-12-12T08:08:40.000Z",
+      "playedAt": "2027-01-01T23:55:05.000Z",
       "mode": "1v1",
       "result": "loss",
-      "ratingAfter": 1129,
-      "opponent": "susanoo · yellow river",
+      "ratingAfter": 1220,
+      "opponent": "thor · alfheim",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T08:08:40.000Z",
+      "playedAt": "2027-01-01T23:55:05.000Z",
       "mode": "1v1",
       "result": "win",
-      "ratingAfter": 1237,
-      "opponent": "hades · yellow river",
+      "ratingAfter": 1300,
+      "opponent": "hades · alfheim",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T07:41:43.000Z",
-      "mode": "1v1",
-      "result": "win",
-      "ratingAfter": 1310,
-      "opponent": "gaia · savannah",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T07:41:43.000Z",
+      "playedAt": "2027-01-01T23:39:37.000Z",
       "mode": "1v1",
       "result": "loss",
-      "ratingAfter": 1225,
-      "opponent": "hades · savannah",
+      "ratingAfter": 1181,
+      "opponent": "susanoo · midgard",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T07:27:14.000Z",
+      "playedAt": "2027-01-01T23:39:37.000Z",
       "mode": "1v1",
       "result": "win",
-      "ratingAfter": 1297,
-      "opponent": "gaia · steppe",
+      "ratingAfter": 1234,
+      "opponent": "hades · midgard",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T07:27:14.000Z",
-      "mode": "1v1",
-      "result": "loss",
-      "ratingAfter": 1238,
-      "opponent": "tsukuyomi · steppe",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T07:03:01.000Z",
-      "mode": "1v1",
-      "result": "loss",
-      "ratingAfter": 1140,
-      "opponent": "loki · valley of kings",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T07:03:01.000Z",
+      "playedAt": "2027-01-01T23:23:18.000Z",
       "mode": "1v1",
       "result": "win",
-      "ratingAfter": 1253,
-      "opponent": "nüwa · valley of kings",
+      "ratingAfter": 1276,
+      "opponent": "tsukuyomi · cloud forest",
       "detail": null
     },
     {
-      "playedAt": "2026-12-12T06:38:38.000Z",
-      "mode": "1v1",
-      "result": "win",
-      "ratingAfter": 1157,
-      "opponent": "susanoo · mount olympus",
-      "detail": null
-    },
-    {
-      "playedAt": "2026-12-12T06:38:38.000Z",
+      "playedAt": "2027-01-01T23:23:18.000Z",
       "mode": "1v1",
       "result": "loss",
-      "ratingAfter": 1241,
-      "opponent": "zeus · mount olympus",
+      "ratingAfter": 1219,
+      "opponent": "gaia · cloud forest",
+      "detail": null
+    },
+    {
+      "playedAt": "2027-01-01T22:45:19.000Z",
+      "mode": "1v1",
+      "result": "win",
+      "ratingAfter": 1234,
+      "opponent": "tsukuyomi · ghost lake",
+      "detail": null
+    },
+    {
+      "playedAt": "2027-01-01T22:45:19.000Z",
+      "mode": "1v1",
+      "result": "loss",
+      "ratingAfter": 1126,
+      "opponent": "zeus · ghost lake",
+      "detail": null
+    },
+    {
+      "playedAt": "2027-01-01T22:20:15.000Z",
+      "mode": "1v1",
+      "result": "loss",
+      "ratingAfter": 1222,
+      "opponent": "tsukuyomi · elysium",
+      "detail": null
+    },
+    {
+      "playedAt": "2027-01-01T22:20:15.000Z",
+      "mode": "1v1",
+      "result": "win",
+      "ratingAfter": 1324,
+      "opponent": "ra · elysium",
       "detail": null
     }
   ],
@@ -139,9 +139,9 @@
         "wins": 6
       },
       {
-        "god": "tsukuyomi",
-        "games": 16,
-        "wins": 9
+        "god": "hades",
+        "games": 70,
+        "wins": 39
       },
       {
         "god": "nüwa",
@@ -149,9 +149,9 @@
         "wins": 5
       },
       {
-        "god": "hades",
-        "games": 67,
-        "wins": 37
+        "god": "tsukuyomi",
+        "games": 18,
+        "wins": 10
       },
       {
         "god": "isis",
@@ -185,12 +185,12 @@
       },
       {
         "god": "thor",
-        "games": 18,
+        "games": 19,
         "wins": 8
       },
       {
         "god": "gaia",
-        "games": 25,
+        "games": 26,
         "wins": 10
       },
       {
