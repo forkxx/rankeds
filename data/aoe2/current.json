@@ -1,7 +1,7 @@
 {
   "game": "aoe2",
   "ok": true,
-  "fetchedAt": "2027-01-02T06:00:35.977Z",
+  "fetchedAt": "2027-01-02T09:00:32.169Z",
   "player": {
     "name": "Oni.Forkxx",
     "id": "702248",
@@ -20,7 +20,7 @@
       "losses": 68,
       "draws": null,
       "lastGameAt": "2026-12-16T06:02:20.000Z",
-      "rankTotal": 45651
+      "rankTotal": 45649
     },
     {
       "id": "rm_team",
@@ -33,7 +33,7 @@
       "losses": 63,
       "draws": null,
       "lastGameAt": "2026-12-16T04:06:30.000Z",
-      "rankTotal": 70945
+      "rankTotal": 70941
     }
   ],
   "recent": []
